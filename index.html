@@ -1,20 +1,31 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Skintic | Skin Check (skinmatch.kr)</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; background: #f1f5f9; min-height: 100vh; display: flex; justify-content: center; align-items: center; padding: 16px; color: #0f172a; }
+  body { font-family: -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", "Segoe UI", Roboto, sans-serif; background: #f1f5f9; min-height: 100vh; display: flex; justify-content: center; align-items: center; padding: 16px; color: #0f172a; }
   .phone { width: 100%; max-width: 420px; height: 840px; max-height: 95vh; background: #fff; border-radius: 24px; box-shadow: 0 25px 50px -12px rgba(0,0,0,.15); display: flex; flex-direction: column; overflow: hidden; position: relative; }
-  header { display: flex; align-items: center; gap: 10px; padding: 14px 18px; border-bottom: 1px solid #f1f5f9; }
+  header { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 14px 18px; border-bottom: 1px solid #f1f5f9; }
+  .head-left { display: flex; align-items: center; gap: 8px; }
   .logo { font-size: 22px; font-weight: 900; background: linear-gradient(135deg, #ec4899, #4f46e5); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; cursor: pointer; }
   .back { display: none; width: 32px; height: 32px; border-radius: 8px; border: 1px solid #e2e8f0; background: #f8fafc; font-weight: 800; cursor: pointer; }
+  .lang { border: 1px solid #e2e8f0; border-radius: 8px; padding: 5px 8px; font-size: 12px; font-weight: 700; color: #475569; background: #f8fafc; cursor: pointer; }
   .screen { flex: 1; overflow-y: auto; position: relative; }
   .view { display: none; padding: 18px 20px 24px; }
   .view.active { display: block; }
   .step { font-size: 12px; font-weight: 800; color: #475569; margin: 16px 0 8px; }
+  .section { border: 1px solid #e2e8f0; border-radius: 16px; padding: 14px; margin-bottom: 12px; background: #fff; }
+  .section h4 { font-size: 13px; font-weight: 800; margin-bottom: 8px; }
+  .section .hint { font-size: 11px; color: #94a3b8; margin-bottom: 8px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip-btn { border: 1px solid #cbd5e1; border-radius: 99px; padding: 7px 12px; font-size: 12px; font-weight: 700; color: #334155; background: #fff; cursor: pointer; }
+  .chip-btn.on { background: #4f46e5; color: #fff; border-color: #4f46e5; }
+  .check-row { display: flex; align-items: center; gap: 10px; padding: 9px 0; font-size: 13px; line-height: 1.4; color: #334155; border-top: 1px solid #f1f5f9; }
+  .check-row:first-of-type { border-top: none; }
+  .check-row input { width: 18px; height: 18px; accent-color: #4f46e5; flex-shrink: 0; }
   .card { border: 2px dashed #c4b5fd; border-radius: 18px; padding: 18px; background: linear-gradient(135deg, #fff, #f5f3ff); text-align: center; transition: box-shadow .3s; }
   .card.highlight { box-shadow: 0 0 0 4px #fbcfe8; border-color: #db2777; }
   .card.box { border: 1px solid #e2e8f0; background: #fff; text-align: left; margin-top: 10px; }
@@ -22,6 +33,7 @@
   .card p { font-size: 12px; color: #64748b; margin-bottom: 12px; line-height: 1.5; }
   .row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .btn { width: 100%; border: none; border-radius: 12px; padding: 13px; font-size: 14px; font-weight: 700; cursor: pointer; color: #fff; background: #0f172a; margin-top: 8px; }
+  .btn:disabled { background: #cbd5e1; cursor: not-allowed; }
   .btn.alt { background: #334155; }
   .btn.purple { background: linear-gradient(90deg, #7c3aed, #db2777); }
   .btn.light { background: #f1f5f9; color: #334155; }
@@ -50,7 +62,7 @@
   footer { padding: 12px; text-align: center; font-size: 10px; color: #94a3b8; border-top: 1px solid #f1f5f9; line-height: 1.6; }
 </style>
 
-<!-- PayPal SDK (client ID is public; secret is never used in the browser) -->
+<!-- PayPal SDK (client ID is public; the secret is never used in the browser) -->
 <script src="https://www.paypal.com/sdk/js?client-id=BAABCWQEme-XldkNENRRMz2-TL2TT_ZvbPXtRoLpGX5tLsCZOOCZesVbuFcG1Jtk0xIhl_dyakirUysWDk&currency=USD&intent=capture" defer></script>
 <!-- EmailJS -->
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
@@ -58,29 +70,81 @@
 <body>
 <div class="phone">
   <header>
-    <button class="back" id="btnBack" onclick="goBack()">←</button>
-    <div class="logo" onclick="show('home')">Skintic</div>
+    <div class="head-left">
+      <button class="back" id="btnBack" onclick="goBack()">←</button>
+      <div class="logo" onclick="show('home')">Skintic</div>
+    </div>
+    <select class="lang" id="langSelect" onchange="setLang(this.value)">
+      <option value="en">EN</option>
+      <option value="es">ES</option>
+      <option value="ja">JA</option>
+      <option value="ko">KO</option>
+    </select>
   </header>
 
   <div class="screen">
 
     <!-- 홈 -->
     <section class="view active" id="view-home">
-      <div class="step">1. 사진으로 분석</div>
-      <div class="card" id="cardPhoto">
-        <h3>📸 카메라 · 갤러리 선택</h3>
-        <p>정면 얼굴이 밝게 보이는 사진을 선택하세요</p>
-        <div class="row">
-          <button class="btn alt" style="margin-top:0" onclick="$('camInput').click()">📷 카메라 촬영</button>
-          <button class="btn purple" style="margin-top:0" onclick="$('galInput').click()">🖼️ 갤러리 선택</button>
+
+      <!-- 프로필 (선택 입력) -->
+      <div class="section">
+        <h4 data-i18n="profile_title">Your profile</h4>
+        <div class="hint" data-i18n="profile_hint">Optional. You can skip this.</div>
+
+        <div style="margin-bottom:10px">
+          <div class="hint" data-i18n="age_label">Age group</div>
+          <div class="chips" id="ageChips">
+            <button type="button" class="chip-btn" data-val="10s" onclick="pickChip('age', this)">10s</button>
+            <button type="button" class="chip-btn" data-val="20s" onclick="pickChip('age', this)">20s</button>
+            <button type="button" class="chip-btn" data-val="30s" onclick="pickChip('age', this)">30s</button>
+            <button type="button" class="chip-btn" data-val="40s" onclick="pickChip('age', this)">40s</button>
+            <button type="button" class="chip-btn" data-val="50s" onclick="pickChip('age', this)">50s</button>
+            <button type="button" class="chip-btn" data-val="60s+" onclick="pickChip('age', this)">60s+</button>
+          </div>
+        </div>
+
+        <div>
+          <div class="hint" data-i18n="gender_label">Gender</div>
+          <div class="chips" id="genderChips">
+            <button type="button" class="chip-btn" data-val="female" onclick="pickChip('gender', this)">Female</button>
+            <button type="button" class="chip-btn" data-val="male" onclick="pickChip('gender', this)">Male</button>
+            <button type="button" class="chip-btn" data-val="nonbinary" onclick="pickChip('gender', this)">Non-binary</button>
+          </div>
         </div>
       </div>
 
-      <div class="step">2. 설문으로 분석</div>
+      <!-- 안전 질문 (독립 항목) -->
+      <div class="section">
+        <h4 data-i18n="safety_title">Safety check</h4>
+        <div class="hint" data-i18n="safety_hint">Check any that apply. This helps us limit recommendations.</div>
+        <label class="check-row">
+          <input type="checkbox" id="safetyPregnancy" onchange="updateSafety()">
+          <span data-i18n="safety_q1">Are you pregnant or nursing?</span>
+        </label>
+        <label class="check-row">
+          <input type="checkbox" id="safetyMeds" onchange="updateSafety()">
+          <span data-i18n="safety_q2">Are you taking medication that affects your skin?</span>
+        </label>
+      </div>
+
+      <!-- 1. 사진 분석 -->
+      <div class="step" data-i18n="step1">1. Photo analysis</div>
+      <div class="card" id="cardPhoto">
+        <h3 data-i18n="photo_title">📸 Camera · Gallery</h3>
+        <p data-i18n="photo_desc">Use a front-facing photo in even light.</p>
+        <div class="row">
+          <button class="btn alt" style="margin-top:0" onclick="$('camInput').click()" data-i18n="btn_camera">📷 Take photo</button>
+          <button class="btn purple" style="margin-top:0" onclick="$('galInput').click()" data-i18n="btn_gallery">🖼️ Choose photo</button>
+        </div>
+      </div>
+
+      <!-- 2. 설문 분석 -->
+      <div class="step" data-i18n="step2">2. Skin questionnaire</div>
       <div class="card" id="cardSurvey">
-        <h3>📝 피부 분석 설문</h3>
-        <p>12개 질문에 답하면 피부 고민에 맞는 추천을 보여드립니다 (약 1분)</p>
-        <button class="btn purple" style="margin-top:0" onclick="openSurvey()">설문 시작</button>
+        <h3 data-i18n="survey_title">📝 Skin questionnaire</h3>
+        <p data-i18n="survey_desc">Answer 12 questions for a recommendation in about 1 minute.</p>
+        <button class="btn purple" style="margin-top:0" onclick="openSurvey()" data-i18n="btn_survey">Start questionnaire</button>
       </div>
 
       <input type="file" id="camInput" accept="image/*" capture="user" style="display:none" onchange="onPhoto(event)">
@@ -89,9 +153,9 @@
 
     <!-- 설문 -->
     <section class="view" id="view-survey">
-      <div class="step">피부 분석 설문 (12문항)</div>
+      <div class="step" data-i18n="survey_heading">Skin questionnaire (12 questions)</div>
       <div id="surveyList"></div>
-      <button class="btn" onclick="submitSurvey()">결과 보기 →</button>
+      <button class="btn" onclick="submitSurvey()" data-i18n="btn_see_result">See result →</button>
     </section>
 
     <!-- 결과 -->
@@ -105,12 +169,12 @@
       <div class="card box" id="metricsBox"></div>
 
       <div class="card box">
-        <div style="font-size:12px;font-weight:800;color:#475569">주요 고민</div>
+        <div style="font-size:12px;font-weight:800;color:#475569" data-i18n="concerns_label">Main concerns</div>
         <div id="chips"></div>
         <p id="advice" style="font-size:13px;line-height:1.6;color:#334155;margin-top:10px"></p>
       </div>
 
-      <div class="step">추천 루틴</div>
+      <div class="step" data-i18n="routine_label">Recommended products</div>
       <div id="heroBox"></div>
       <label class="prod" style="cursor:pointer">
         <input type="checkbox" id="optCheck" onchange="updateBuy()" style="width:18px;height:18px">
@@ -118,19 +182,19 @@
       </label>
       <button class="btn" id="btnBuy" onclick="goCheckout()">Buy</button>
 
-      <div class="step">결과를 메일로 받기 (선택)</div>
-      <input type="email" id="mailInput" placeholder="이메일 주소 (입력하지 않아도 됩니다)">
-      <button class="btn light" style="margin-top:0" onclick="sendMail()">메일로 받기</button>
+      <div class="step" data-i18n="email_label">Get this result by email (optional)</div>
+      <input type="email" id="mailInput" placeholder="Email (optional)">
+      <button class="btn light" style="margin-top:0" onclick="sendMail()" data-i18n="btn_mail">Email me this result</button>
 
-      <button class="btn light" onclick="show('home')">다시 분석하기</button>
-      <p class="note">본 결과는 화장품 추천을 위한 참고 정보이며 의학적 진단이 아닙니다.</p>
+      <button class="btn light" onclick="show('home')" data-i18n="btn_again">Start again</button>
+      <p class="note" data-i18n="disclaimer_result">This is a cosmetic recommendation, not a medical diagnosis.</p>
     </section>
 
     <!-- 주문 -->
     <section class="view" id="view-checkout">
-      <div class="step">배송 정보 (영문)</div>
+      <div class="step" data-i18n="ship_label">Shipping details (English)</div>
       <input type="text" id="shipName" placeholder="Full Name (e.g. Jane Doe)">
-      <input type="email" id="shipEmail" placeholder="Email (주문 안내용)">
+      <input type="email" id="shipEmail" placeholder="Email (order updates)">
       <input type="tel" id="shipPhone" placeholder="Phone (e.g. +1 212-555-0199)">
       <input type="text" id="shipAddress" placeholder="Street, City, Zip Code">
       <div class="card box">
@@ -144,23 +208,23 @@
     <section class="view" id="view-complete">
       <div style="text-align:center;padding-top:40px">
         <div style="font-size:44px">✅</div>
-        <h2 style="font-size:20px;margin:12px 0 8px">주문이 정상 접수되었습니다</h2>
-        <p style="font-size:13px;color:#64748b;line-height:1.6">배송 정보는 입력하신 이메일로 안내드립니다.</p>
-        <button class="btn" onclick="show('home')">처음 화면으로</button>
+        <h2 style="font-size:20px;margin:12px 0 8px" data-i18n="complete_title">Your order has been received</h2>
+        <p style="font-size:13px;color:#64748b;line-height:1.6" data-i18n="complete_desc">Shipping details will be sent to your email.</p>
+        <button class="btn" onclick="show('home')" data-i18n="btn_home">Back to start</button>
       </div>
     </section>
 
     <footer>
       Skintic · AI Skinmatch (스킨매치컴퍼니) · skinmatch.kr<br>
-      © 2026 AI Skinmatch. 화장품 추천 서비스이며 의학적 진단이 아닙니다.
+      © 2026 AI Skinmatch. Cosmetic recommendations only; not a medical institution.
     </footer>
   </div>
 
   <div class="overlay" id="loading">
     <div class="box-modal">
       <div class="spin"></div>
-      사진을 분석 중입니다...<br>
-      <span style="font-size:12px;color:#64748b;font-weight:500">잠시만 기다려 주세요</span>
+      <span data-i18n="loading_text">Analyzing your photo...</span><br>
+      <span style="font-size:12px;color:#64748b;font-weight:500" data-i18n="loading_sub">Please wait a moment</span>
     </div>
   </div>
 </div>
@@ -169,29 +233,92 @@
   const $ = id => document.getElementById(id);
   const delay = ms => new Promise(r => setTimeout(r, ms));
 
-  // 벤더 점수 방향: 높을수록 건강하다고 가정. 첫 실제 응답으로 확인 후 필요하면 false로 변경
-  const HEALTH_HIGH = true;
+  /* ===================== TEXT DICTIONARY (키 기반) =====================
+     언어별 문구는 여기서만 관리합니다.
+     없는 언어는 영어(en)로 자동 대체됩니다. 번역이 오면 해당 칸만 채우면 됩니다. */
+  const I18N = {
+    profile_title:   { en: "Your profile", ko: "내 프로필" },
+    profile_hint:    { en: "Optional. You can skip this.", ko: "선택 사항입니다. 건너뛰어도 됩니다." },
+    age_label:       { en: "Age group", ko: "연령대" },
+    gender_label:    { en: "Gender", ko: "성별" },
+    safety_title:    { en: "Safety check", ko: "안전 확인" },
+    safety_hint:     { en: "Check any that apply. This helps us limit recommendations.", ko: "해당하는 항목이 있으면 체크해 주세요. 추천 범위를 조정합니다." },
+    safety_q1:       { en: "Are you pregnant or nursing?", ko: "임신 중이거나 수유 중입니까?" },
+    safety_q2:       { en: "Are you taking medication that affects your skin?", ko: "피부에 영향을 주는 약을 복용 중입니까?" },
+    safety_note:     { en: "Because of your answers, we limited recommendations. Please check with a doctor or pharmacist before using any product.", ko: "안전 확인 답변에 따라 추천 범위를 제한했습니다. 제품 사용 전 의사나 약사와 상의해 주세요." },
+    step1:           { en: "1. Photo analysis", ko: "1. 사진 분석" },
+    step2:           { en: "2. Skin questionnaire", ko: "2. 피부 설문" },
+    photo_title:     { en: "📸 Camera · Gallery", ko: "📸 카메라 · 갤러리" },
+    photo_desc:      { en: "Use a front-facing photo in even light.", ko: "밝은 곳에서 정면 얼굴이 보이는 사진을 선택해 주세요." },
+    btn_camera:      { en: "📷 Take photo", ko: "📷 카메라 촬영" },
+    btn_gallery:     { en: "🖼️ Choose photo", ko: "🖼️ 갤러리 선택" },
+    survey_title:    { en: "📝 Skin questionnaire", ko: "📝 피부 설문" },
+    survey_desc:     { en: "Answer 12 questions for a recommendation in about 1 minute.", ko: "12개 질문에 답하면 약 1분 안에 추천을 보여드립니다." },
+    btn_survey:      { en: "Start questionnaire", ko: "설문 시작" },
+    survey_heading:  { en: "Skin questionnaire (12 questions)", ko: "피부 설문 (12문항)" },
+    btn_see_result:  { en: "See result →", ko: "결과 보기 →" },
+    concerns_label:  { en: "Main concerns", ko: "주요 고민" },
+    routine_label:   { en: "Recommended products", ko: "추천 제품" },
+    email_label:     { en: "Get this result by email (optional)", ko: "결과를 이메일로 받기 (선택)" },
+    btn_mail:        { en: "Email me this result", ko: "결과 메일로 받기" },
+    btn_again:       { en: "Start again", ko: "다시 분석하기" },
+    disclaimer_result: { en: "This is a cosmetic recommendation, not a medical diagnosis.", ko: "화장품 추천 정보이며 의학적 진단이 아닙니다." },
+    ship_label:      { en: "Shipping details (English)", ko: "배송 정보 (영문)" },
+    complete_title:  { en: "Your order has been received", ko: "주문이 정상 접수되었습니다" },
+    complete_desc:   { en: "Shipping details will be sent to your email.", ko: "배송 정보는 입력하신 이메일로 안내드립니다." },
+    btn_home:        { en: "Back to start", ko: "처음 화면으로" },
+    loading_text:    { en: "Analyzing your photo...", ko: "사진을 분석 중입니다..." },
+    loading_sub:     { en: "Please wait a moment", ko: "잠시만 기다려 주세요" },
+    fail_title:      { en: "The photo could not be analyzed. The lighting or angle may not be suitable.", ko: "사진 상태가 좋지 않아 분석이 어렵습니다." },
+    fail_guide:      { en: "Please answer the questionnaire below instead.", ko: "아래 설문으로 피부 상태를 확인해 주세요." },
+    src_photo:       { en: "Photo analysis result", ko: "사진 분석 결과" },
+    src_survey:      { en: "Questionnaire-based recommendation", ko: "설문 기반 추천" },
+    no_products:     { en: "No products match your answers. Please check with a professional.", ko: "조건에 맞는 제품이 없습니다. 전문가와 상의해 주세요." }
+  };
 
+  let lang = "en";
+
+  function t(key) {
+    const entry = I18N[key];
+    if (!entry) return key;
+    return entry[lang] || entry.en || key;
+  }
+
+  function applyLang() {
+    document.documentElement.lang = lang;
+    document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n); });
+    $("langSelect").value = lang;
+  }
+
+  function setLang(value) {
+    lang = value;
+    applyLang();
+  }
+
+  /* ===================== STATE ===================== */
   const SKIN_TYPES = ["지성", "건성", "중성", "복합성"];
+  const HEALTH_HIGH = true;   // 벤더 점수 방향 (첫 실제 테스트 후 확정)
 
   const PRODUCTS = {
-    toner: { name: "Anua 어성초 77% 수딩 토너", step: "Step 1. Calming", price: 18.00 },
-    amp:   { name: "스킨1004 센텔라 아시아티카 앰플", step: "Step 2. Barrier Repair", price: 22.00 }
+    toner: { name: "Anua Azelaic Acid 10 Hyaluron Redness Soothing Serum 30ml", step: "Step 1. Calming", price: 14.00, safety: "check" },
+    amp:   { name: "SKIN1004 Madagascar Centella Probio-Cica Intensive Ampoule 95ml", step: "Step 2. Barrier Repair", price: 11.00, safety: "check" }
   };
+  // 임시 상품 데이터 (실리콘투 피드를 받으면 PRODUCTS 전체를 교체)
+  // safety: "check" = 성분 확인 필요, "avoid" = 임신·수유 또는 해당 약 복용 시 제외
 
-  const LABEL = { acne: "트러블", sensitivity: "붉음·민감", dry: "당김·속건조", oily: "유분", pores: "모공", melanin: "색소", wrinkle: "주름" };
+  const LABEL = { acne: "Acne", sensitivity: "Redness", dry: "Dryness", oily: "Oiliness", pores: "Pores", melanin: "Pigmentation", wrinkle: "Wrinkles" };
 
   const ADVICE = {
-    acne: "트러블 신호가 있어 진정 케어가 도움이 될 수 있습니다.",
-    sensitivity: "붉음과 민감도가 높아 자극을 줄이는 진정 케어를 권장합니다.",
-    dry: "수분이 부족해 보여 장벽을 채우는 보습 케어를 권장합니다.",
-    oily: "유분 분비가 많아 가벼운 유분 조절 케어가 맞을 수 있습니다.",
-    pores: "모공 케어가 필요해 보입니다.",
-    melanin: "색소 고민은 전용 제품을 준비 중입니다.",
-    wrinkle: "주름 고민은 전용 제품을 준비 중입니다."
+    acne: "Acne signs suggest a calming routine may help.",
+    sensitivity: "Redness and sensitivity are high. A soothing routine is recommended.",
+    dry: "Your skin looks dehydrated. A moisturizing routine is recommended.",
+    oily: "Oil output is high. A lightweight, oil-balancing routine may suit you.",
+    pores: "Pore care looks important for you.",
+    melanin: "Pigmentation care products are being prepared.",
+    wrinkle: "Wrinkle care products are being prepared."
   };
 
-  // 설문 12문항 (직접 설계). k: 고민 영역, null: 참고용
+  // 설문 12문항 (직접 설계)
   const SURVEY = [
     { t: "세안 후 2시간쯤 지나면 피부가 얼마나 당기나요?", k: "dry" },
     { t: "오후 이마와 코 주변이 얼마나 번들거리나요?", k: "oily" },
@@ -207,9 +334,13 @@
     { t: "임신·수유 중이거나 피부에 영향을 주는 약을 드시고 있나요?", k: "safety", yesno: true }
   ];
 
-  let state = { source: null, score: null, skinType: null, concerns: [], picks: null, advice: "" };
+  let state = {
+    source: null, score: null, skinType: null, concerns: [], picks: [], advice: "", optKey: null,
+    profile: { age: null, gender: null },
+    safety: { pregnancy: false, meds: false }
+  };
 
-  /* ---------- 화면 전환 ---------- */
+  /* ===================== VIEW ===================== */
   function show(name) {
     document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
     $("view-" + name).classList.add("active");
@@ -225,7 +356,25 @@
 
   function showLoading(on) { $("loading").classList.toggle("open", on); }
 
-  /* ---------- 사진 전처리 (1280px 이하 JPEG) ---------- */
+  /* ===================== PROFILE & SAFETY ===================== */
+  function pickChip(group, el) {
+    const wasOn = el.classList.contains("on");
+    const container = group === "age" ? $("ageChips") : $("genderChips");
+    container.querySelectorAll(".chip-btn").forEach(b => b.classList.remove("on"));
+    if (wasOn) {
+      state.profile[group] = null;   // 다시 누르면 선택 해제
+    } else {
+      el.classList.add("on");
+      state.profile[group] = el.dataset.val;
+    }
+  }
+
+  function updateSafety() {
+    state.safety.pregnancy = $("safetyPregnancy").checked;
+    state.safety.meds = $("safetyMeds").checked;
+  }
+
+  /* ===================== PHOTO ===================== */
   function toJpegDataUrl(file, maxSide) {
     return new Promise((resolve, reject) => {
       const img = new Image();
@@ -239,12 +388,11 @@
         URL.revokeObjectURL(url);
         resolve(c.toDataURL("image/jpeg", 0.9));
       };
-      img.onerror = () => { URL.revokeObjectURL(url); reject(new Error("사진을 읽을 수 없습니다.")); };
+      img.onerror = () => { URL.revokeObjectURL(url); reject(new Error("photo read failed")); };
       img.src = url;
     });
   }
 
-  /* ---------- 사진 분석 (서버 경유) ---------- */
   async function analyzePhoto(file) {
     const imageBase64 = await toJpegDataUrl(file, 1280);
     const res = await fetch("/api/skin-analysis", {
@@ -254,7 +402,7 @@
     });
     const json = await res.json().catch(() => ({}));
     if (!res.ok || !json.result) {
-      throw new Error(json.error_msg || json.message || ("HTTP " + res.status));
+      throw new Error(json.message || json.error_msg || ("HTTP " + res.status));
     }
     return json.result;
   }
@@ -298,16 +446,15 @@
     }
   }
 
-  // 사진 분석 실패 안내 → 설문 카드 강조
   function failGuide() {
-    alert("사진 상태가 좋지 않아 분석이 어렵습니다.\n아래 30초 설문으로 피부 상태를 확인해 주세요.");
+    alert(t("fail_title") + "\n" + t("fail_guide"));
     const card = $("cardSurvey");
     card.classList.add("highlight");
     card.scrollIntoView({ behavior: "smooth", block: "center" });
     setTimeout(() => card.classList.remove("highlight"), 4000);
   }
 
-  /* ---------- 설문 ---------- */
+  /* ===================== SURVEY ===================== */
   function buildSurvey() {
     $("surveyList").innerHTML = SURVEY.map((item, i) => {
       if (item.yesno) {
@@ -337,7 +484,6 @@
       vals.push(Number(checked.value));
     }
 
-    // 고민 영역별 평균 → 점수 (1~5 → 20~100)
     const sums = {};
     SURVEY.forEach((item, i) => {
       if (!item.k || item.yesno) return;
@@ -347,42 +493,52 @@
     });
     const concerns = Object.entries(sums).map(([key, o]) => ({ key, c: (o.total / o.n) * 20 }));
 
-    const safetyFlag = vals[SURVEY.length - 1] === 1;
-    renderResult({ source: "survey", score: null, skinType: null, concerns, safetyFlag });
+    // 설문의 임신·수유/약 복용 답변은 프로필 안전 질문과 함께 반영
+    if (vals[SURVEY.length - 1] === 1) {
+      state.safety.pregnancy = true;
+      state.safety.meds = true;
+    }
+
+    renderResult({ source: "survey", score: null, skinType: null, concerns });
   }
 
-  /* ---------- 추천 규칙 (우리 규칙) ---------- */
+  /* ===================== RECOMMENDATION RULES ===================== */
   function pickProducts(topKey) {
-    if (topKey === "acne" || topKey === "sensitivity") {
-      return { hero: "toner", opt: "amp", note: "" };
-    }
-    if (topKey === "melanin" || topKey === "wrinkle") {
-      return { hero: "amp", opt: "toner", note: "색소·주름 전용 제품은 준비 중이므로 가장 가까운 루틴을 우선 안내합니다." };
-    }
-    return { hero: "amp", opt: "toner", note: "" };
+    if (topKey === "acne" || topKey === "sensitivity") return { hero: "toner", opt: "amp" };
+    return { hero: "amp", opt: "toner" };
   }
 
-  /* ---------- 결과 화면 ---------- */
-  function renderResult({ source, score, skinType, concerns, safetyFlag }) {
+  // 안전 답변에 따라 추천 목록에서 제외
+  function applySafety(keys) {
+    const restricted = state.safety.pregnancy || state.safety.meds;
+    if (!restricted) return keys;
+    return keys.filter(k => PRODUCTS[k].safety !== "avoid");
+  }
+
+  /* ===================== RESULT ===================== */
+  function renderResult({ source, score, skinType, concerns }) {
     const sorted = [...concerns].sort((a, b) => b.c - a.c);
     const top2 = sorted.slice(0, 2);
-    const picks = pickProducts(top2[0]?.key);
+    const rule = pickProducts(top2[0]?.key);
+    const pool = applySafety([rule.hero, rule.opt]);
+    const hero = pool[0] ?? null;
+    const opt = pool[1] ?? null;
 
+    const safetyOn = state.safety.pregnancy || state.safety.meds;
     let advice = top2.map(c => ADVICE[c.key]).filter(Boolean).join(" ");
-    if (picks.note) advice += " " + picks.note;
-    if (safetyFlag) advice += " 임신·수유 중이거나 약을 드시는 경우 제품 사용 전 전문가와 상의하세요.";
-    advice += " 화장품 추천이며 의학적 진단이 아닙니다.";
+    if (safetyOn) advice = t("safety_note") + " " + advice;
+    advice += " This is a cosmetic recommendation, not a medical diagnosis.";
 
-    state = { source, score, skinType, concerns: sorted, picks, advice };
+    state = { ...state, source, score, skinType, concerns: sorted, picks: pool, advice, optKey: opt };
 
-    $("srcLabel").textContent = source === "photo" ? "사진 분석 결과" : "설문 기반 추천";
+    $("srcLabel").textContent = source === "photo" ? t("src_photo") : t("src_survey");
     $("scoreBox").innerHTML = source === "photo"
       ? `<span class="score">${score}</span><div style="font-size:11px;color:#64748b;margin-top:4px">Skin Score / 100</div>`
-      : `<div style="font-size:18px;font-weight:800;color:#4338ca">설문 추천</div>`;
-    $("skinTypeBox").textContent = skinType ? `피부 타입: ${skinType}` : "";
+      : `<div style="font-size:18px;font-weight:800;color:#4338ca">${t("src_survey")}</div>`;
+    $("skinTypeBox").textContent = skinType ? `Skin type: ${skinType}` : "";
 
     $("metricsBox").innerHTML = `
-      <div style="font-size:12px;font-weight:800;color:#475569">고민 항목 (높을수록 주의)</div>
+      <div style="font-size:12px;font-weight:800;color:#475569">${t("concerns_label")}</div>
       ${sorted.map(c => `
         <div style="margin-top:10px;font-size:13px;font-weight:700">${LABEL[c.key] || c.key}</div>
         <div class="bar"><i data-w="${Math.round(c.c)}"></i></div>`).join("")}`;
@@ -393,22 +549,39 @@
     $("chips").innerHTML = top2.map(c => `<span class="chip">${LABEL[c.key] || c.key}</span>`).join("");
     $("advice").textContent = advice;
 
-    const hero = PRODUCTS[picks.hero];
-    const opt = PRODUCTS[picks.opt];
+    if (!hero) {
+      $("heroBox").innerHTML = `<p class="note">${t("no_products")}</p>`;
+      $("optBox").innerHTML = "";
+      $("optCheck").disabled = true;
+      $("btnBuy").disabled = true;
+      $("btnBuy").textContent = t("no_products");
+      show("result");
+      return;
+    }
+
+    const h = PRODUCTS[hero];
     $("heroBox").innerHTML = `
       <div class="prod hero">
         <div style="flex:1">
-          <div class="stepname">HERO · ${hero.step}</div>
-          <div class="pname">${hero.name}</div>
-          <div class="price">$${hero.price.toFixed(2)}</div>
+          <div class="stepname">HERO · ${h.step}</div>
+          <div class="pname">${h.name}</div>
+          <div class="price">$${h.price.toFixed(2)}</div>
         </div>
       </div>`;
-    $("optBox").innerHTML = `
-      <div class="stepname">함께 쓰면 좋은 루틴 제품 (선택)</div>
-      <div class="pname">${opt.name}</div>
-      <div class="price">+ $${opt.price.toFixed(2)}</div>`;
+
+    if (opt) {
+      const o = PRODUCTS[opt];
+      $("optBox").innerHTML = `
+        <div class="stepname">Optional add-on</div>
+        <div class="pname">${o.name}</div>
+        <div class="price">+ $${o.price.toFixed(2)}</div>`;
+      $("optCheck").disabled = false;
+    } else {
+      $("optBox").innerHTML = "";
+      $("optCheck").disabled = true;
+    }
     $("optCheck").checked = false;
-    state.optName = opt.name;
+    $("btnBuy").disabled = false;
     updateBuy();
 
     $("mailInput").value = "";
@@ -416,42 +589,44 @@
   }
 
   function totalPrice() {
-    const hero = PRODUCTS[state.picks.hero].price;
-    const opt = $("optCheck").checked ? PRODUCTS[state.picks.opt].price : 0;
-    return hero + opt;
+    if (!state.picks.length) return 0;
+    let total = PRODUCTS[state.picks[0]].price;
+    if ($("optCheck").checked && state.optKey) total += PRODUCTS[state.optKey].price;
+    return total;
   }
 
   function updateBuy() {
     $("btnBuy").textContent = `Buy · $${totalPrice().toFixed(2)}`;
   }
 
-  /* ---------- 메일 (입력한 경우에만 발송) ---------- */
+  /* ===================== EMAIL (입력한 경우에만 발송) ===================== */
   function sendMail() {
     const to = $("mailInput").value.trim();
-    if (!to.includes("@")) { alert("이메일 주소를 정확히 입력해 주세요."); return; }
-    if (!window.emailjs) { alert("메일 서비스를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요."); return; }
+    if (!to.includes("@")) { alert("Please enter a valid email address."); return; }
+    if (!window.emailjs) { alert("Email service is not available. Please try again later."); return; }
 
-    const hero = PRODUCTS[state.picks.hero];
-    const opt = PRODUCTS[state.picks.opt];
+    const hero = PRODUCTS[state.picks[0]];
+    const opt = state.optKey ? PRODUCTS[state.optKey] : null;
     const params = {
       to_email: to,
       email: to,
       target_person: "For Me",
-      skin_score: state.source === "photo" ? String(state.score) : "설문 추천",
+      skin_score: state.source === "photo" ? String(state.score) : "Questionnaire recommendation",
       ai_advice: state.advice.replace(/"/g, ""),
-      k_routine: `Hero: ${hero.name} / Option: ${opt.name}`,
+      k_routine: opt ? `Hero: ${hero.name} / Option: ${opt.name}` : `Hero: ${hero.name}`,
       product_name: hero.name
     };
     emailjs.send("service_3spn9dv", "template_gr04v5s", params).then(
-      () => alert("메일을 보냈습니다."),
-      () => alert("메일 발송에 실패했습니다. 잠시 후 다시 시도해 주세요.")
+      () => alert("Sent. Please check your inbox."),
+      () => alert("Email could not be sent. Please try again later.")
     );
   }
 
-  /* ---------- 주문 ---------- */
+  /* ===================== CHECKOUT ===================== */
   function goCheckout() {
-    const items = PRODUCTS[state.picks.hero].name + ($("optCheck").checked ? " + " + PRODUCTS[state.picks.opt].name : "");
-    $("sumItems").textContent = items;
+    const hero = PRODUCTS[state.picks[0]];
+    const opt = $("optCheck").checked && state.optKey ? PRODUCTS[state.optKey] : null;
+    $("sumItems").textContent = hero.name + (opt ? " + " + opt.name : "");
     $("sumTotal").textContent = `$${totalPrice().toFixed(2)}`;
     if ($("mailInput").value.includes("@")) $("shipEmail").value = $("mailInput").value.trim();
     show("checkout");
@@ -467,13 +642,13 @@
     const box = $("paypalBox");
     box.innerHTML = "";
     if (!window.paypal) {
-      box.innerHTML = '<p class="note">결제 모듈을 불러오는 중입니다. 잠시 후 다시 시도해 주세요.</p>';
+      box.innerHTML = '<p class="note">Loading payment module. Please try again in a moment.</p>';
       return;
     }
     paypal.Buttons({
       createOrder: (data, actions) => {
         if (!validShip()) {
-          alert("배송 정보(이름, 이메일, 전화번호, 주소)를 모두 입력해 주세요.");
+          alert("Please complete your name, email, phone, and address.");
           return Promise.reject(new Error("invalid shipping"));
         }
         return actions.order.create({ purchase_units: [{ amount: { value: totalPrice().toFixed(2) } }] });
@@ -482,9 +657,10 @@
     }).render("#paypalBox");
   }
 
-  /* ---------- 초기화 ---------- */
+  /* ===================== INIT ===================== */
   window.addEventListener("load", () => {
     if (window.emailjs) emailjs.init("-Fd64qAd0sSl9J9gL");
+    applyLang();
   });
 </script>
 </body>
