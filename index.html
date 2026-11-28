@@ -3,38 +3,43 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Skinmatch | K-Beauty Skincare Finder</title>
+<title>Skinmatch | K-Beauty Routine Finder</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:-apple-system,"Segoe UI",Roboto,sans-serif;background:#eef2f7;min-height:100vh;display:flex;justify-content:center;align-items:center;padding:16px;color:#0f172a}
 .phone{width:100%;max-width:420px;height:840px;max-height:95vh;background:#fff;border-radius:24px;box-shadow:0 20px 40px -12px rgba(15,23,42,.18);display:flex;flex-direction:column;overflow:hidden;position:relative}
-header{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid #eef2f7;gap:8px}
-.hl{display:flex;align-items:center;gap:8px}
-.logo{font-size:20px;font-weight:900;color:#4f46e5;cursor:pointer;white-space:nowrap;letter-spacing:-.3px}
-.back{display:none;width:30px;height:30px;border-radius:8px;border:1px solid #e2e8f0;background:#f8fafc;font-weight:800;cursor:pointer}
-.hr{display:flex;align-items:center;gap:6px}
-select.lang{border:1px solid #e2e8f0;border-radius:8px;padding:5px 6px;font-size:12px;font-weight:700;background:#f8fafc}
-.pill{border:1px solid #ddd6fe;background:#f5f3ff;color:#6d28d9;border-radius:8px;padding:6px 9px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap}
+header{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid #eef2f7}
+.logo{font-size:19px;font-weight:900;color:#4f46e5;cursor:pointer}
+.tmp{font-size:9px;color:#94a3b8;margin-left:4px;font-weight:600}
+.back{display:none;width:30px;height:30px;border-radius:8px;border:1px solid #e2e8f0;background:#f8fafc;font-weight:800;cursor:pointer;margin-right:8px}
+.hr{display:flex;gap:6px;align-items:center}
+.pill{border:1px solid #ddd6fe;background:#f5f3ff;color:#6d28d9;border-radius:8px;padding:6px 9px;font-size:12px;font-weight:700;cursor:pointer}
 .screen{flex:1;overflow-y:auto;position:relative}
-.view{display:none;padding:16px 18px 24px}
+.view{display:none;padding:14px 16px 24px}
 .view.active{display:block}
-.hero{background:linear-gradient(135deg,#f5f3ff,#fdf2f8);border-radius:18px;padding:18px;margin-bottom:12px}
-.badge{display:inline-block;background:#ede9fe;color:#4338ca;font-size:11px;font-weight:800;padding:4px 9px;border-radius:99px}
-.hero h1{font-size:24px;line-height:1.2;margin:10px 0 6px;letter-spacing:-.5px}
+.hero{background:linear-gradient(135deg,#f5f3ff,#fdf2f8);border-radius:18px;padding:16px;margin-bottom:12px}
+.badge{display:inline-block;background:#ede9fe;color:#4338ca;font-size:10px;font-weight:800;padding:4px 9px;border-radius:99px}
+.hero h1{font-size:23px;line-height:1.2;margin:8px 0 6px;letter-spacing:-.4px}
 .hero h1 span{color:#4f46e5}
-.hero p{font-size:13px;color:#475569;line-height:1.5}
-.box{border:1px solid #e2e8f0;border-radius:14px;padding:12px 14px;margin-bottom:12px}
+.hero p{font-size:12.5px;color:#475569;line-height:1.5}
+.steps{display:flex;gap:6px;margin-top:10px}
+.steps div{flex:1;text-align:center;font-size:10.5px;font-weight:700;background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:7px 2px;color:#334155}
+.steps b{display:block;font-size:13px;color:#4f46e5}
+.trust{font-size:11px;color:#64748b;line-height:1.5;margin:8px 0 12px;text-align:center}
+.sec{font-size:11px;font-weight:800;letter-spacing:.4px;color:#64748b;margin:14px 0 6px;text-transform:uppercase}
+.box{border:1px solid #e2e8f0;border-radius:14px;padding:12px 13px;margin-bottom:10px}
 .box h4{font-size:13px;margin-bottom:2px}
 .hint{font-size:11px;color:#94a3b8;margin-bottom:8px;line-height:1.4}
-.chk{display:flex;gap:9px;align-items:center;font-size:13px;padding:7px 0;border-top:1px solid #f1f5f9;cursor:pointer}
+.chk{display:flex;gap:9px;align-items:flex-start;font-size:12.5px;padding:7px 0;border-top:1px solid #f1f5f9;cursor:pointer;line-height:1.4}
 .chk:first-of-type{border-top:none}
-.chk input{width:17px;height:17px;accent-color:#4f46e5}
-.sec{font-size:11px;font-weight:800;letter-spacing:.4px;color:#64748b;margin:14px 0 6px;text-transform:uppercase}
+.chk input{width:17px;height:17px;accent-color:#4f46e5;margin-top:1px;flex-shrink:0}
+.chk small{display:block;color:#94a3b8;font-size:10.5px;margin-top:2px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.card{border:1px solid #e2e8f0;border-radius:16px;padding:14px;background:#fff;margin-bottom:10px}
-.card h3{font-size:14px;margin-bottom:4px}
-.card p{font-size:11.5px;color:#64748b;line-height:1.45;margin-bottom:10px}
+.card{border:1px solid #e2e8f0;border-radius:16px;padding:13px;background:#fff;min-height:150px;display:flex;flex-direction:column}
 .card.dash{border:2px dashed #c4b5fd;background:linear-gradient(135deg,#fff,#f5f3ff)}
+.card h3{font-size:13.5px;margin-bottom:4px}
+.card p{font-size:11px;color:#64748b;line-height:1.45;margin-bottom:8px;flex:1}
+.card .meta{font-size:10px;color:#94a3b8;margin-bottom:8px}
 .btn{width:100%;border:none;border-radius:12px;padding:12px;font-size:13px;font-weight:700;cursor:pointer;color:#fff;background:#0f172a;margin-top:6px}
 .btn.alt{background:#334155}
 .btn.purple{background:linear-gradient(90deg,#7c3aed,#db2777)}
@@ -51,47 +56,44 @@ select.lang{border:1px solid #e2e8f0;border-radius:8px;padding:5px 6px;font-size
 .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f87171,#dc2626);transition:width 1s}
 .chip{display:inline-block;background:#ede9fe;color:#4338ca;font-size:11px;font-weight:700;padding:4px 9px;border-radius:99px;margin:4px 4px 0 0}
 .score{display:inline-block;background:linear-gradient(135deg,#7c3aed,#4f46e5);color:#fff;font-size:24px;font-weight:800;padding:9px 16px;border-radius:14px}
+.strip{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin:8px 0}
+.strip div{font-size:9.5px;text-align:center;border:1px solid #e2e8f0;border-radius:8px;padding:6px 1px;color:#64748b;font-weight:700}
+.strip div.on{background:#4f46e5;color:#fff;border-color:#4f46e5}
 .prod{display:flex;gap:10px;align-items:center;border:1px solid #e2e8f0;border-radius:14px;padding:11px;margin-top:8px}
 .prod.hero{border:2px solid #4f46e5}
 .prod .s{font-size:10px;font-weight:800;color:#db2777;text-transform:uppercase}
 .prod .n{font-size:13px;font-weight:700;margin:2px 0}
+.prod .ing{font-size:10.5px;color:#64748b;line-height:1.4}
 .prod .p{font-size:13px;font-weight:800;color:#4f46e5}
 .prod input{width:18px;height:18px;accent-color:#4f46e5;flex-shrink:0}
 .prod .act{margin-left:auto;border:1px solid #cbd5e1;background:#fff;border-radius:8px;padding:6px 9px;font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap}
 .prod .act.on{background:#4f46e5;color:#fff;border-color:#4f46e5}
-.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
-.tab{border:1px solid #cbd5e1;border-radius:99px;padding:5px 11px;font-size:11.5px;font-weight:700;background:#fff;cursor:pointer}
+.tabs{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px}
+.tab{border:1px solid #cbd5e1;border-radius:99px;padding:5px 10px;font-size:11px;font-weight:700;background:#fff;cursor:pointer}
 .tab.on{background:#4f46e5;color:#fff;border-color:#4f46e5}
 input[type=text],input[type=email],input[type=tel]{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:10px;font-size:13px;margin-bottom:9px}
-.note{font-size:11px;color:#94a3b8;line-height:1.5;margin-top:8px}
-.warn{background:#fffbeb;border:1px solid #fde68a;color:#92400e;border-radius:10px;padding:9px 11px;font-size:12px;line-height:1.45;margin-bottom:10px}
-.empty{font-size:12.5px;color:#64748b;text-align:center;padding:24px 8px;line-height:1.5}
+.note{font-size:10.5px;color:#94a3b8;line-height:1.5;margin-top:8px}
+.warn{background:#fffbeb;border:1px solid #fde68a;color:#92400e;border-radius:10px;padding:9px 11px;font-size:11.5px;line-height:1.45;margin-bottom:10px}
+.empty{font-size:12px;color:#64748b;text-align:center;padding:22px 8px;line-height:1.5}
 .overlay{position:absolute;inset:0;background:rgba(15,23,42,.6);display:none;align-items:center;justify-content:center;z-index:50}
 .overlay.open{display:flex}
 .modal{background:#fff;border-radius:16px;padding:22px;width:78%;text-align:center;font-weight:700;font-size:14px;line-height:1.5}
 .spin{width:38px;height:38px;border:4px solid #e2e8f0;border-top-color:#7c3aed;border-radius:50%;margin:0 auto 12px;animation:sp 1s linear infinite}
 @keyframes sp{to{transform:rotate(360deg)}}
 footer{padding:12px 14px;text-align:center;font-size:10px;color:#94a3b8;border-top:1px solid #f1f5f9;line-height:1.7;margin-top:14px}
-footer a{color:#64748b;margin:0 3px;text-decoration:underline;cursor:pointer}
+footer span{color:#64748b;margin:0 4px}
 </style>
-
-<!-- PayPal SDK: client ID is public. The secret is never used in the browser. -->
 <script src="https://www.paypal.com/sdk/js?client-id=BAABCWQEme-XldkNENRRMz2-TL2TT_ZvbPXtRoLpGX5tLsCZOOCZesVbuFcG1Jtk0xIhl_dyakirUysWDk&currency=USD&intent=capture" defer></script>
-<!-- EmailJS -->
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 </head>
 <body>
 <div class="phone">
-
   <header>
-    <div class="hl">
+    <div style="display:flex;align-items:center">
       <button class="back" id="btnBack" onclick="goBack()">←</button>
-      <div class="logo" onclick="show('home')">Skinmatch</div>
+      <div class="logo" onclick="show('home')">Skinmatch<span class="tmp">(brand TBD)</span></div>
     </div>
     <div class="hr">
-      <select class="lang" id="langSel" title="Translations will be added later">
-        <option>EN</option><option>ES</option><option>JA</option><option>KO</option>
-      </select>
       <button class="pill" onclick="show('routine')">My Routine</button>
     </div>
   </header>
@@ -103,57 +105,64 @@ footer a{color:#64748b;margin:0 3px;text-decoration:underline;cursor:pointer}
       <div class="hero">
         <span class="badge">AI K-Beauty Skincare Finder</span>
         <h1>Find Your Perfect<br><span>K-Beauty Routine</span></h1>
-        <p>Take a selfie or answer 12 quick questions. We match Korean skincare to your skin and ship it worldwide.</p>
+        <p>Share your skin with a selfie or a short questionnaire. We recommend Korean skincare for your concerns, shown in the order you use it.</p>
+        <div class="steps">
+          <div><b>1</b>Analyze</div>
+          <div><b>2</b>Recommend</div>
+          <div><b>3</b>Buy</div>
+        </div>
       </div>
+      <div class="trust">Photos are not stored after analysis. Cosmetic recommendations only, not a medical diagnosis.</div>
 
       <div class="box">
-        <h4>Safety check</h4>
-        <p class="hint">Check any that apply. We will leave out products that may not suit you.</p>
-        <label class="chk"><input type="checkbox" id="sPreg" onchange="saveSafety()"> I am pregnant or nursing</label>
-        <label class="chk"><input type="checkbox" id="sMeds" onchange="saveSafety()"> I take medication that affects my skin</label>
+        <h4>Safety check first</h4>
+        <p class="hint">Check any that apply. Products that may not suit you are left out.</p>
+        <label class="chk"><input type="checkbox" id="sRet" onchange="saveSafety()"><span>Retinoid medicine (acne or wrinkle)<small>e.g. tretinoin, adapalene, prescription retinol</small></span></label>
+        <label class="chk"><input type="checkbox" id="sAbx" onchange="saveSafety()"><span>Oral antibiotic for acne<small>e.g. doxycycline, minocycline, clindamycin</small></span></label>
+        <label class="chk"><input type="checkbox" id="sIso" onchange="saveSafety()"><span>Isotretinoin<small>Oral acne medicine</small></span></label>
+        <label class="chk"><input type="checkbox" id="sPhoto" onchange="saveSafety()"><span>Medicine that increases sun sensitivity<small>e.g. some antibiotics, antidepressants, diuretics</small></span></label>
+        <label class="chk"><input type="checkbox" id="sSter" onchange="saveSafety()"><span>Steroid cream or ointment<small>e.g. hydrocortisone, clobetasol</small></span></label>
+        <label class="chk"><input type="checkbox" id="sNone" onchange="onNone()"><span>None of the above</span></label>
+        <label class="chk"><input type="checkbox" id="sUnsure" onchange="saveSafety()"><span>Not sure<small>We will recommend gentler products only.</small></span></label>
+        <div class="note">Check the active ingredients on the label of your medicine.</div>
       </div>
 
-      <div class="sec">Get your recommendation</div>
+      <div class="sec">Start here</div>
       <div class="grid2">
         <div class="card dash">
-          <h3>1. Take a selfie</h3>
-          <p>Front-facing, in even light.</p>
-          <button class="btn alt" onclick="$('camIn').click()">📷 Camera</button>
+          <h3>1. Selfie</h3>
+          <p>Front-facing, in even light. Takes about 20 seconds.</p>
+          <div class="meta">Needs: a photo</div>
+          <button class="btn alt" onclick="$('camIn').click()">📷 Take selfie</button>
         </div>
         <div class="card dash">
-          <h3>2. Upload a photo</h3>
-          <p>A clear, front-facing photo.</p>
-          <button class="btn purple" onclick="$('galIn').click()">🖼️ Gallery</button>
+          <h3>2. Upload photo</h3>
+          <p>Choose a clear, front-facing photo from your gallery.</p>
+          <div class="meta">Needs: a photo</div>
+          <button class="btn purple" onclick="$('galIn').click()">🖼️ Choose photo</button>
         </div>
-      </div>
-      <div class="card" id="cardSurvey">
-        <h3>3. Skin questionnaire</h3>
-        <p>12 questions, about 1 minute. Skip any you are not sure about.</p>
-        <button class="btn purple" onclick="openSurvey()">Start questionnaire</button>
-      </div>
-
-      <div class="sec">Shop</div>
-      <div class="grid2">
-        <div class="card">
-          <h3>4. Shop by category</h3>
-          <p>Toners, serums, ampoules, creams and sunscreens.</p>
-          <button class="btn light" onclick="show('shop')">Shop now</button>
+        <div class="card" id="cardSurvey">
+          <h3>3. Questionnaire</h3>
+          <p>12 questions about your skin. Skip any you are unsure about.</p>
+          <div class="meta">Needs: about 1 minute</div>
+          <button class="btn purple" onclick="openSurvey()">Start questionnaire</button>
         </div>
         <div class="card">
-          <h3>5. Reorder</h3>
-          <p>Buy your saved routine again.</p>
-          <button class="btn light" onclick="show('routine')">My Routine</button>
+          <h3>4. Shop &amp; 5. Reorder</h3>
+          <p>Browse by category, or reorder a routine you saved on this device.</p>
+          <div class="meta">Needs: nothing</div>
+          <button class="btn light" onclick="show('shop')">Shop by category</button>
+          <button class="btn light" style="margin-top:6px" onclick="show('routine')">Reorder (My Routine)</button>
         </div>
       </div>
 
       <footer>
-        Cosmetic recommendations only. Not a medical diagnosis.<br>
-        <a onclick="alert('Terms of Service: to be published before launch.')">Terms</a> ·
-        <a onclick="alert('Privacy Policy: to be published before launch.')">Privacy</a> ·
-        <a onclick="alert('Refund Policy: to be published before launch.')">Refunds</a><br>
+        <span onclick="alert('Terms of Service: to be published before launch.')">Terms</span>|
+        <span onclick="alert('Privacy Policy: to be published before launch.')">Privacy</span>|
+        <span onclick="alert('Refund Policy: to be published before launch.')">Refunds</span>|
+        <span onclick="alert('Contact: support email to be set before launch.')">Contact</span><br>
         © 2026 Skinmatch · skinmatch.kr
       </footer>
-
       <input type="file" id="camIn" accept="image/*" capture="user" style="display:none" onchange="onPhoto(event)">
       <input type="file" id="galIn" accept="image/*" style="display:none" onchange="onPhoto(event)">
     </section>
@@ -162,7 +171,7 @@ footer a{color:#64748b;margin:0 3px;text-decoration:underline;cursor:pointer}
     <section class="view" id="view-survey">
       <div class="sec">Skin questionnaire</div>
       <div id="surveyList"></div>
-      <button class="btn" onclick="submitSurvey()">See my result</button>
+      <button class="btn" onclick="submitSurvey()">See my routine</button>
     </section>
 
     <!-- RESULT -->
@@ -174,21 +183,20 @@ footer a{color:#64748b;margin:0 3px;text-decoration:underline;cursor:pointer}
       </div>
       <div class="box" id="metricsBox"></div>
       <div id="safetyWarn"></div>
-      <div class="box">
-        <h4>Main concerns</h4>
-        <div id="chips"></div>
-        <p id="advice" style="font-size:12.5px;line-height:1.55;color:#334155;margin-top:8px"></p>
-      </div>
+
+      <div class="sec">Your routine order</div>
+      <div class="strip" id="stepStrip"></div>
+
       <div class="sec">Recommended for you</div>
       <div id="heroBox"></div>
       <div id="optBox"></div>
-      <button class="btn" id="btnBuy" onclick="buyRecommended()">Buy</button>
+      <div class="note" style="margin-top:6px">Product names and ingredients below are examples until the Silicon2 catalog is connected.</div>
+      <button class="btn" id="btnBuy" onclick="buyRoutine()">Buy</button>
 
-      <div class="sec">Email this result (optional)</div>
+      <div class="sec">Email this routine (optional)</div>
       <input type="email" id="mailIn" placeholder="Email address">
       <button class="btn light" onclick="sendMail()">Send to my email</button>
       <button class="btn light" onclick="show('home')">Start again</button>
-      <p class="note">Cosmetic recommendation, not a medical diagnosis.</p>
     </section>
 
     <!-- SHOP -->
@@ -196,14 +204,13 @@ footer a{color:#64748b;margin:0 3px;text-decoration:underline;cursor:pointer}
       <div class="sec">Shop by category</div>
       <div class="tabs" id="catTabs"></div>
       <div id="shopList"></div>
-      <div class="note">More products will be added from the Silicon2 inventory.</div>
       <button class="btn" id="btnShopCheckout" onclick="goCheckout()">Checkout</button>
     </section>
 
     <!-- MY ROUTINE -->
     <section class="view" id="view-routine">
       <div class="sec">My Routine</div>
-      <p class="note" style="margin:0 0 8px">Saved on this device. Cross-device history will be available with account sign-in.</p>
+      <p class="note" style="margin:0 0 8px">Saved on this device only. Access from other devices needs account sign-in.</p>
       <div id="routineList"></div>
       <button class="btn" id="btnRoutineCheckout" onclick="goCheckout()">Checkout</button>
     </section>
@@ -216,7 +223,7 @@ footer a{color:#64748b;margin:0 3px;text-decoration:underline;cursor:pointer}
       <input type="tel" id="shipPhone" placeholder="Phone (with country code)">
       <input type="text" id="shipAddress" placeholder="Street, city, ZIP / postal code, country">
       <div class="box">
-        <div id="sumItems" style="font-size:12.5px;line-height:1.5"></div>
+        <div id="sumItems" style="font-size:12px;line-height:1.5"></div>
         <div style="display:flex;justify-content:space-between;font-weight:800;margin-top:8px"><span>Total</span><span id="sumTotal"></span></div>
         <div class="note">Shipping: free</div>
       </div>
@@ -232,31 +239,181 @@ footer a{color:#64748b;margin:0 3px;text-decoration:underline;cursor:pointer}
         <button class="btn" onclick="show('home')">Back to start</button>
       </div>
     </section>
-
   </div>
 
   <div class="overlay" id="loading">
-    <div class="modal">
-      <div class="spin"></div>
-      Analyzing your photo...<br>
-      <span style="font-size:12px;color:#64748b;font-weight:500">Please wait a moment</span>
-    </div>
+    <div class="modal"><div class="spin"></div>Analyzing your photo...<br><span style="font-size:12px;color:#64748b;font-weight:500">Please wait a moment</span></div>
   </div>
 </div>
 
 <script>
 const $ = id => document.getElementById(id);
 const delay = ms => new Promise(r => setTimeout(r, ms));
-const HEALTH_HIGH = true;   // Confirm with the first real Pro response
+const HEALTH_HIGH = true;   // confirm with the first real Pro response
 
-/* PLACEHOLDER PRODUCTS. Replace this object when the Silicon2 feed arrives. */
+/* ---------- Routine steps (6 categories, in use order) ---------- */
+const STEPS = [
+  { n: 1, key: "cleanser", label: "Cleanser",  when: "AM + PM" },
+  { n: 2, key: "toner",    label: "Toner",     when: "AM + PM" },
+  { n: 3, key: "ampoule",  label: "Ampoule",   when: "AM + PM" },
+  { n: 4, key: "lotion",   label: "Lotion",    when: "AM + PM" },
+  { n: 5, key: "cream",    label: "Cream",     when: "PM (AM optional)" },
+  { n: 6, key: "sunscreen",label: "Sunscreen", when: "AM (last step)" }
+];
+const stepOf = key => STEPS.find(s => s.key === key);
+
+/* ---------- EXAMPLE PRODUCTS (placeholders until Silicon2 catalog is connected) ----------
+   active: true = contains a strong active that restricted users should avoid. */
 const PRODUCTS = {
-  toner: { name: "Anua Azelaic Acid 10 Hyaluron Redness Soothing Serum 30ml", cat: "Serum",   step: "Calming",         price: 14.00 },
-  amp:   { name: "SKIN1004 Madagascar Centella Probio-Cica Intensive Ampoule 95ml", cat: "Ampoule", step: "Barrier repair", price: 11.00 },
-  dark:  { name: "Anua Niacinamide 10% + TXA 4% Dark Spot Correcting Serum 30ml (2ea)", cat: "Serum", step: "Brightening", price: 27.00 }
+  cleanser:  { id: "cleanser",  name: "EXAMPLE Gentle Foaming Cleanser 150ml",              cat: "cleanser",  price: 12.00, active: false, ing: ["water","glycerin","cocamidopropyl betaine"] },
+  toner:     { id: "toner",     name: "EXAMPLE Centella Calming Toner 200ml",               cat: "toner",     price: 16.00, active: false, ing: ["centella asiatica extract","panthenol","water"] },
+  amp_azel:  { id: "amp_azel",  name: "EXAMPLE Azelaic Acid 10% Redness Ampoule 30ml",      cat: "ampoule",   price: 14.00, active: true,  ing: ["azelaic acid","hyaluronic acid","water"] },
+  amp_nia:   { id: "amp_nia",   name: "EXAMPLE Niacinamide 10% + Tranexamic Acid 4% Serum 30ml", cat: "ampoule", price: 18.00, active: true, ing: ["niacinamide","tranexamic acid","water"] },
+  amp_cent:  { id: "amp_cent",  name: "EXAMPLE Centella Probio-Cica Ampoule 50ml",          cat: "ampoule",   price: 15.00, active: false, ing: ["centella asiatica extract","panthenol","madecassoside"] },
+  lotion:    { id: "lotion",    name: "EXAMPLE Ceramide Barrier Lotion 120ml",              cat: "lotion",    price: 17.00, active: false, ing: ["ceramide np","squalane","glycerin"] },
+  cream:     { id: "cream",     name: "EXAMPLE Barrier Repair Cream 50ml",                  cat: "cream",     price: 19.00, active: false, ing: ["ceramide","centella asiatica extract","shea butter"] },
+  sunscreen: { id: "sunscreen", name: "EXAMPLE Daily Sunscreen SPF50+ PA++++ 50ml",         cat: "sunscreen", price: 16.00, active: false, ing: ["zinc oxide","titanium dioxide","water"] }
 };
-const CATS = ["All", "Serum", "Ampoule"];
+const CATS = [
+  { key: "cleanser", label: "Cleanser" }, { key: "toner", label: "Toner" }, { key: "ampoule", label: "Ampoule" },
+  { key: "lotion", label: "Lotion" }, { key: "cream", label: "Cream" }, { key: "sunscreen", label: "Sunscreen" }
+];
 
+/* Concern -> product candidates, best first */
+const CONCERN_PICKS = {
+  acne:        ["amp_azel", "amp_cent", "cream"],
+  sensitivity: ["amp_cent", "toner", "cream"],
+  melanin:     ["amp_nia", "sunscreen"],
+  dry:         ["amp_cent", "lotion", "cream"],
+  oily:        ["toner", "lotion"],
+  pores:       ["toner", "amp_nia", "lotion"],
+  wrinkle:     ["amp_nia", "cream"]
+};
+// Default AM sunscreen is always a valid option if nothing else fits.
+const DEFAULT_OPTION = "sunscreen";
+
+const LABEL = { acne: "Acne", sensitivity: "Redness", dry: "Dryness", oily: "Oiliness", pores: "Pores", melanin: "Dark spots", wrinkle: "Fine lines" };
+const ADVICE = {
+  acne: "Acne signs suggest a calming, targeted routine.",
+  sensitivity: "Redness and sensitivity are high. Soothing care is recommended.",
+  dry: "Your skin looks dehydrated. Moisture-focused care is recommended.",
+  oily: "Oil output is high. A lightweight, balancing routine may suit you.",
+  pores: "Pore care looks important for you.",
+  melanin: "Dark spots and uneven tone can benefit from brightening care.",
+  wrinkle: "Fine lines can benefit from firming care."
+};
+const SKIN_TYPES = ["Oily", "Dry", "Normal", "Combination"];
+
+/* ---------- Safety (saved on device) ---------- */
+const SAFETY_RESTRICT = { sRet: "retinoid", sAbx: "strong", sIso: "strong", sPhoto: "strong", sSter: "strong", sUnsure: "strong" };
+function safetyState() {
+  return Object.fromEntries(Object.keys(SAFETY_RESTRICT).map(id => [id, $(id).checked]));
+}
+function saveSafety() {
+  if (this && this.id === "sNone") return;
+  if (event && event.target && event.target.checked && event.target.id !== "sNone") $("sNone").checked = false;
+  try { localStorage.setItem("skinmatch_safety", JSON.stringify(safetyState())); } catch (e) {}
+}
+function onNone() {
+  if ($("sNone").checked) {
+    Object.keys(SAFETY_RESTRICT).forEach(id => $(id).checked = false);
+  }
+  try { localStorage.setItem("skinmatch_safety", JSON.stringify(safetyState())); } catch (e) {}
+}
+function loadSafety() {
+  try {
+    const s = JSON.parse(localStorage.getItem("skinmatch_safety") || "{}");
+    Object.keys(s).forEach(id => { if ($(id)) $(id).checked = !!s[id]; });
+  } catch (e) {}
+}
+// Returns the restriction level: null (none), "retinoid", or "strong"
+function restrictionLevel() {
+  const s = safetyState();
+  if (s.sNone) return null;
+  if (s.sUnsure || s.sAbx || s.sIso || s.sPhoto || s.sSter) return "strong";
+  if (s.sRet) return "retinoid";
+  return null;
+}
+// Products removed by the safety answers (example logic; verify with pharmacist and real ingredient lists)
+function isSafe(p) {
+  const lvl = restrictionLevel();
+  if (!lvl) return true;
+  if (lvl === "strong") return !p.active;       // strong actives excluded
+  if (lvl === "retinoid") return !p.ing.some(i => /retin/i.test(i)) && !p.active; // retinoids and strong actives excluded
+  return true;
+}
+
+/* ---------- Views ---------- */
+let cur = "home", prev = "home";
+function show(name) {
+  if (name !== cur) { prev = cur; cur = name; }
+  document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+  $("view-" + name).classList.add("active");
+  $("btnBack").style.display = name === "home" ? "none" : "inline-block";
+  document.querySelector(".screen").scrollTop = 0;
+  if (name === "shop") renderShop();
+  if (name === "routine") renderRoutine();
+}
+function goBack() { show(prev || "home"); }
+function showLoading(on) { $("loading").classList.toggle("open", on); }
+
+/* ---------- Photo ---------- */
+function toJpegDataUrl(file, maxSide) {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    const url = URL.createObjectURL(file);
+    img.onload = () => {
+      const s = Math.min(1, maxSide / Math.max(img.width, img.height));
+      const c = document.createElement("canvas");
+      c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url);
+      resolve(c.toDataURL("image/jpeg", 0.9));
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error("photo read failed")); };
+    img.src = url;
+  });
+}
+async function analyzePhoto(file) {
+  const imageBase64 = await toJpegDataUrl(file, 1280);
+  const res = await fetch("/api/skin-analysis", {
+    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ imageBase64 })
+  });
+  const json = await res.json().catch(() => ({}));
+  if (!res.ok || !json.result) throw new Error(json.message || json.error_msg || ("HTTP " + res.status));
+  return json.result;
+}
+function vendorConcerns(s) {
+  const map = [["acne", s.acne_score], ["sensitivity", s.sensitivity_score], ["dry", s.water_score],
+    ["oily", s.oily_intensity_score], ["pores", s.pores_score], ["melanin", s.melanin_score], ["wrinkle", s.wrinkle_score]];
+  return map.filter(([, v]) => typeof v === "number" && !isNaN(v))
+    .map(([key, v]) => ({ key, c: HEALTH_HIGH ? 100 - v : v }));
+}
+async function onPhoto(e) {
+  const file = e.target.files && e.target.files[0];
+  e.target.value = "";
+  if (!file) return;
+  showLoading(true);
+  try {
+    const [r] = await Promise.all([analyzePhoto(file), delay(2500)]);
+    const s = r.score_info || {};
+    const total = Number(s.total_score);
+    const concerns = vendorConcerns(s);
+    if (!Number.isFinite(total) || concerns.length === 0) throw new Error("no score");
+    showLoading(false);
+    renderResult({ source: "photo", score: Math.round(total), skinType: SKIN_TYPES[r.skin_type?.skin_type] ?? null, concerns });
+  } catch (err) {
+    console.warn(err);
+    showLoading(false);
+    alert("The photo could not be analyzed. The lighting or angle may not be suitable.\nPlease answer the questionnaire instead.");
+    const card = $("cardSurvey");
+    card.scrollIntoView({ behavior: "smooth", block: "center" });
+    card.style.boxShadow = "0 0 0 4px #fbcfe8";
+    setTimeout(() => card.style.boxShadow = "", 4000);
+  }
+}
+
+/* ---------- Questionnaire (12 items, skip allowed) ---------- */
 const SURVEY = [
   { t: "How tight does your skin feel 2 hours after washing?", k: "dry" },
   { t: "How oily do your forehead and nose look by afternoon?", k: "oily" },
@@ -271,240 +428,112 @@ const SURVEY = [
   { t: "How often does your skin look dull or tired by midday?", k: "melanin" },
   { t: "How much time do you spend outdoors on a typical day?", k: null }
 ];
-
-const LABEL = { acne: "Acne", sensitivity: "Redness", dry: "Dryness", oily: "Oiliness", pores: "Pores", melanin: "Dark spots", wrinkle: "Fine lines" };
-const ADVICE = {
-  acne: "Breakouts suggest a calming routine may help.",
-  sensitivity: "Redness and sensitivity are high. A soothing routine is recommended.",
-  dry: "Your skin looks dehydrated. A moisturizing routine is recommended.",
-  oily: "Oil output is high. A lightweight, balancing routine may suit you.",
-  pores: "Pore care looks important for you.",
-  melanin: "Dark spots and uneven tone can benefit from brightening care.",
-  wrinkle: "Fine lines can benefit from firming care."
-};
-const SKIN_TYPES = ["Oily", "Dry", "Normal", "Combination"];
-
-// Concern -> product rule: first item is the hero for that concern
-const RULES = {
-  acne: ["toner", "amp"], sensitivity: ["toner", "amp"], melanin: ["dark", "amp"],
-  dry: ["amp", "toner"], oily: ["toner", "amp"], pores: ["amp", "toner"], wrinkle: ["amp", "dark"]
-};
-
-let st = { source: null, score: null, skinType: null, sorted: [], hero: null, opt: null, advice: "" };
-let cart = [];
-let cur = "home", prev = "home";
-
-/* ---------- Views ---------- */
-function show(name) {
-  if (name !== cur) { prev = cur; cur = name; }
-  document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
-  $("view-" + name).classList.add("active");
-  $("btnBack").style.display = name === "home" ? "none" : "inline-block";
-  document.querySelector(".screen").scrollTop = 0;
-  if (name === "shop") renderShop();
-  if (name === "routine") renderRoutine();
-}
-function goBack() { show(prev || "home"); }
-
-/* ---------- Safety (independent item) ---------- */
-function safety() { return { preg: $("sPreg").checked, meds: $("sMeds").checked }; }
-function saveSafety() {
-  try { localStorage.setItem("skinmatch_safety", JSON.stringify(safety())); } catch (e) {}
-}
-function loadSafety() {
-  try {
-    const s = JSON.parse(localStorage.getItem("skinmatch_safety") || "{}");
-    $("sPreg").checked = !!s.preg; $("sMeds").checked = !!s.meds;
-  } catch (e) {}
-}
-// Products flagged "avoid" are removed when a safety answer is "yes" (none flagged yet)
-function filterSafety(keys) {
-  const s = safety();
-  if (!s.preg && !s.meds) return keys;
-  return keys.filter(k => !PRODUCTS[k].avoid);
-}
-
-/* ---------- Photo analysis ---------- */
-function showLoading(on) { $("loading").classList.toggle("open", on); }
-
-function toJpegDataUrl(file, maxSide) {
-  return new Promise((resolve, reject) => {
-    const img = new Image();
-    const url = URL.createObjectURL(file);
-    img.onload = () => {
-      const s = Math.min(1, maxSide / Math.max(img.width, img.height));
-      const c = document.createElement("canvas");
-      c.width = Math.round(img.width * s);
-      c.height = Math.round(img.height * s);
-      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
-      URL.revokeObjectURL(url);
-      resolve(c.toDataURL("image/jpeg", 0.9));
-    };
-    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error("photo read failed")); };
-    img.src = url;
-  });
-}
-
-async function analyzePhoto(file) {
-  const imageBase64 = await toJpegDataUrl(file, 1280);
-  const res = await fetch("/api/skin-analysis", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ imageBase64 })
-  });
-  const json = await res.json().catch(() => ({}));
-  if (!res.ok || !json.result) throw new Error(json.message || json.error_msg || ("HTTP " + res.status));
-  return json.result;
-}
-
-function vendorConcerns(s) {
-  const map = [
-    ["acne", s.acne_score], ["sensitivity", s.sensitivity_score], ["dry", s.water_score],
-    ["oily", s.oily_intensity_score], ["pores", s.pores_score],
-    ["melanin", s.melanin_score], ["wrinkle", s.wrinkle_score]
-  ];
-  return map
-    .filter(([, v]) => typeof v === "number" && !isNaN(v))
-    .map(([key, v]) => ({ key, c: HEALTH_HIGH ? 100 - v : v }));
-}
-
-async function onPhoto(e) {
-  const file = e.target.files && e.target.files[0];
-  e.target.value = "";
-  if (!file) return;
-  showLoading(true);
-  try {
-    const [r] = await Promise.all([analyzePhoto(file), delay(2500)]);
-    const s = r.score_info || {};
-    const total = Number(s.total_score);
-    const concerns = vendorConcerns(s);
-    if (!Number.isFinite(total) || concerns.length === 0) throw new Error("no score");
-    showLoading(false);
-    renderResult({
-      source: "photo",
-      score: Math.round(total),
-      skinType: SKIN_TYPES[r.skin_type?.skin_type] ?? null,
-      concerns
-    });
-  } catch (err) {
-    console.warn("analysis failed:", err);
-    showLoading(false);
-    alert("The photo could not be analyzed. The lighting or angle may not be suitable.\nPlease answer the questionnaire instead.");
-    const card = $("cardSurvey");
-    card.scrollIntoView({ behavior: "smooth", block: "center" });
-    card.style.boxShadow = "0 0 0 4px #fbcfe8";
-    setTimeout(() => card.style.boxShadow = "", 4000);
-  }
-}
-
-/* ---------- Questionnaire ---------- */
 function buildSurvey() {
   $("surveyList").innerHTML = SURVEY.map((item, i) => `
     <div class="q"><p>${i + 1}. ${item.t}</p>
       <div class="opts">
         ${[1, 2, 3, 4, 5].map(v => `<label><input type="radio" name="q${i}" value="${v}"><span>${v}</span></label>`).join("")}
         <label class="skip"><input type="radio" name="q${i}" value="0"><span>Skip</span></label>
-      </div>
-    </div>`).join("");
+      </div></div>`).join("");
 }
-
-function openSurvey() {
-  if (!$("surveyList").innerHTML) buildSurvey();
-  show("survey");
-}
-
+function openSurvey() { if (!$("surveyList").innerHTML) buildSurvey(); show("survey"); }
 function submitSurvey() {
-  const sums = {};
-  let answered = 0;
+  const sums = {}; let answered = 0;
   SURVEY.forEach((item, i) => {
     const c = document.querySelector(`input[name="q${i}"]:checked`);
     if (!c) return;
     const v = Number(c.value);
-    if (v === 0) return;            // skipped: excluded from scoring
+    if (v === 0) return;
     answered++;
-    if (item.k) {
-      sums[item.k] = sums[item.k] || { t: 0, n: 0 };
-      sums[item.k].t += v;
-      sums[item.k].n += 1;
-    }
+    if (item.k) { sums[item.k] = sums[item.k] || { t: 0, n: 0 }; sums[item.k].t += v; sums[item.k].n++; }
   });
-  if (answered === 0) { alert("Please answer at least one question."); return; }
   const concerns = Object.entries(sums).map(([k, o]) => ({ key: k, c: (o.t / o.n) * 20 }));
-  if (concerns.length === 0) { alert("Please answer at least one skin question."); return; }
+  if (answered === 0 || concerns.length === 0) { alert("Please answer at least one skin question."); return; }
   renderResult({ source: "survey", score: null, skinType: null, concerns });
 }
 
-/* ---------- Result ---------- */
-function isBlocked(k) { return filterSafety([k]).length === 0; }
+/* ---------- Routine selection: Hero (1st concern) + Option (2nd concern, different step) ---------- */
+function firstSafe(keys, excludeStep) {
+  for (const k of keys) {
+    const p = PRODUCTS[k];
+    if (!p || !isSafe(p)) continue;
+    if (excludeStep && stepOf(p.cat).n === excludeStep) continue;
+    return k;
+  }
+  return null;
+}
+function pickRoutine(sorted) {
+  const c1 = sorted[0] ? CONCERN_PICKS[sorted[0].key] : [];
+  const c2 = sorted[1] ? CONCERN_PICKS[sorted[1].key] : [];
+  const hero = firstSafe(c1.length ? c1 : [DEFAULT_OPTION]);
+  let opt = null;
+  if (hero) {
+    const heroStep = stepOf(PRODUCTS[hero].cat).n;
+    opt = firstSafe(c2, heroStep) || firstSafe(c1, heroStep) || firstSafe([DEFAULT_OPTION], heroStep);
+  }
+  return { hero, opt };
+}
 
+/* ---------- Result ---------- */
+let st = { source: null, score: null, skinType: null, sorted: [], hero: null, opt: null, advice: "" };
 function renderResult({ source, score, skinType, concerns }) {
   const sorted = [...concerns].sort((a, b) => b.c - a.c);
   const top = sorted.slice(0, 2);
-  const s = safety();
-
-  const pool = filterSafety(RULES[top[0]?.key] || ["amp", "toner"]);
-  const hero = pool[0] || null;
-
-  // Option = the product for the SECOND concern (not a routine add-on)
-  const secondKey = top[1] ? (RULES[top[1].key] || [])[0] : null;
-  let opt = null;
-  if (secondKey && secondKey !== hero && !isBlocked(secondKey)) opt = secondKey;
-  else opt = pool.find(k => k !== hero) || null;
+  const { hero, opt } = pickRoutine(sorted);
 
   let advice = top.map(c => ADVICE[c.key]).filter(Boolean).join(" ");
-  advice += " This is a cosmetic recommendation, not a medical diagnosis.";
+  const lvl = restrictionLevel();
+  if (lvl) advice = "Your safety answers limited the products shown. Please check with a doctor or pharmacist before use. " + advice;
+  advice += " Cosmetic recommendation, not a medical diagnosis.";
 
   st = { source, score, skinType, sorted, hero, opt, advice };
 
-  $("srcLabel").textContent = source === "photo" ? "Photo analysis result" : "Questionnaire-based recommendation";
+  $("srcLabel").textContent = source === "photo" ? "Photo analysis result" : "Questionnaire-based result";
   $("scoreBox").innerHTML = source === "photo"
     ? `<span class="score">${score}</span><div style="font-size:11px;color:#64748b;margin-top:4px">Skin Score / 100</div>`
-    : `<div style="font-size:17px;font-weight:800;color:#4338ca">Questionnaire recommendation</div>`;
+    : `<div style="font-size:16px;font-weight:800;color:#4338ca">Questionnaire recommendation</div>`;
   $("skinTypeBox").textContent = skinType ? `Skin type: ${skinType}` : "";
 
-  $("metricsBox").innerHTML = `
-    <h4>Concern levels (higher = more attention needed)</h4>
-    ${sorted.map(c => `
-      <div style="margin-top:9px;font-size:13px;font-weight:700">${LABEL[c.key] || c.key}</div>
+  $("metricsBox").innerHTML = `<h4 style="font-size:13px;margin-bottom:2px">Concern levels (higher = more attention)</h4>
+    ${sorted.map(c => `<div style="margin-top:9px;font-size:12.5px;font-weight:700">${LABEL[c.key] || c.key}</div>
       <div class="bar"><i data-w="${Math.round(c.c)}"></i></div>`).join("")}`;
   requestAnimationFrame(() => requestAnimationFrame(() => {
     document.querySelectorAll("#metricsBox .bar i").forEach(i => i.style.width = i.dataset.w + "%");
   }));
 
-  $("safetyWarn").innerHTML = (s.preg || s.meds)
-    ? `<div class="warn">Because of your safety answers, please check with a doctor or pharmacist before using any product.</div>` : "";
+  $("safetyWarn").innerHTML = lvl ? `<div class="warn">Products with strong actives were removed because of your safety answers. Please check with a doctor or pharmacist.</div>` : "";
 
-  $("chips").innerHTML = top.map(c => `<span class="chip">${LABEL[c.key] || c.key}</span>`).join("");
-  $("advice").textContent = advice;
+  const used = new Set([hero, opt].filter(Boolean).map(k => stepOf(PRODUCTS[k].cat).n));
+  $("stepStrip").innerHTML = STEPS.map(s => `<div class="${used.has(s.n) ? "on" : ""}">${s.n}<br>${s.label}</div>`).join("");
 
   if (!hero) {
     $("heroBox").innerHTML = `<div class="empty">No products match your answers. Please check with a professional.</div>`;
     $("optBox").innerHTML = "";
     $("btnBuy").disabled = true;
   } else {
-    const h = PRODUCTS[hero];
+    const h = PRODUCTS[hero], hs = stepOf(h.cat);
     $("heroBox").innerHTML = `
       <div class="prod hero">
         <div style="flex:1">
-          <div class="s">Main · ${h.step}</div>
+          <div class="s">Main · Step ${hs.n} · ${hs.label} · ${hs.when}</div>
           <div class="n">${h.name}</div>
+          <div class="ing">Key ingredients: ${h.ing.join(", ")}</div>
           <div class="p">$${h.price.toFixed(2)}</div>
         </div>
       </div>`;
     if (opt) {
-      const o = PRODUCTS[opt];
+      const o = PRODUCTS[opt], os = stepOf(o.cat);
       $("optBox").innerHTML = `
         <div class="prod">
           <input type="checkbox" id="optChk" onchange="updateBuyLabel()">
           <div style="flex:1">
-            <div class="s">Also for ${LABEL[top[1].key]}</div>
+            <div class="s">Option · Step ${os.n} · ${os.label} · ${os.when}</div>
             <div class="n">${o.name}</div>
+            <div class="ing">Key ingredients: ${o.ing.join(", ")}</div>
             <div class="p">+ $${o.price.toFixed(2)}</div>
           </div>
         </div>`;
-    } else {
-      $("optBox").innerHTML = "";
-    }
+    } else $("optBox").innerHTML = "";
     $("btnBuy").disabled = false;
   }
   updateBuyLabel();
@@ -512,13 +541,16 @@ function renderResult({ source, score, skinType, concerns }) {
   $("mailIn").value = "";
   show("result");
 }
-
+function currentRoutineKeys() {
+  const keys = [];
+  if (st.hero) keys.push(st.hero);
+  if ($("optChk") && $("optChk").checked && st.opt) keys.push(st.opt);
+  return keys;
+}
 function updateBuyLabel() {
-  const total = (st.hero ? PRODUCTS[st.hero].price : 0) +
-    (($("optChk") && $("optChk").checked && st.opt) ? PRODUCTS[st.opt].price : 0);
+  const total = currentRoutineKeys().reduce((s, k) => s + PRODUCTS[k].price, 0);
   $("btnBuy").textContent = `Buy · $${total.toFixed(2)}`;
 }
-
 function saveHistory() {
   try {
     const h = JSON.parse(localStorage.getItem("skinmatch_history") || "[]");
@@ -527,65 +559,50 @@ function saveHistory() {
   } catch (e) {}
 }
 
-function buyRecommended() {
-  cart = [];
-  if (st.hero) cart.push(st.hero);
-  if ($("optChk") && $("optChk").checked && st.opt) cart.push(st.opt);
-  goCheckout();
-}
-
-/* ---------- Shop & cart ---------- */
+/* ---------- Cart ---------- */
+let cart = [];
+function buyRoutine() { cart = currentRoutineKeys(); goCheckout(); }
 function toggleCart(k) {
   cart = cart.includes(k) ? cart.filter(x => x !== k) : [...cart, k];
   if (cur === "shop") renderShop();
   if (cur === "routine") renderRoutine();
 }
-
 function productRow(k) {
-  const p = PRODUCTS[k];
-  const on = cart.includes(k);
-  return `
-    <div class="prod">
-      <div style="flex:1">
-        <div class="s">${p.cat} · ${p.step}</div>
-        <div class="n">${p.name}</div>
-        <div class="p">$${p.price.toFixed(2)}</div>
-      </div>
-      <button class="act ${on ? "on" : ""}" onclick="toggleCart('${k}')">${on ? "Added" : "Add"}</button>
-    </div>`;
+  const p = PRODUCTS[k], s = stepOf(p.cat), on = cart.includes(k);
+  return `<div class="prod">
+    <div style="flex:1">
+      <div class="s">Step ${s.n} · ${s.label} · ${s.when}</div>
+      <div class="n">${p.name}</div>
+      <div class="p">$${p.price.toFixed(2)}</div>
+    </div>
+    <button class="act ${on ? "on" : ""}" onclick="toggleCart('${k}')">${on ? "Added" : "Add"}</button>
+  </div>`;
 }
-
-let shopCat = "All";
+let shopCat = "all";
 function renderShop() {
-  $("catTabs").innerHTML = CATS.map(c =>
-    `<button class="tab ${c === shopCat ? "on" : ""}" onclick="shopCat='${c}';renderShop()">${c}</button>`).join("");
-  const keys = Object.keys(PRODUCTS).filter(k => shopCat === "All" || PRODUCTS[k].cat === shopCat);
+  $("catTabs").innerHTML = [{ key: "all", label: "All" }, ...CATS].map(c =>
+    `<button class="tab ${c.key === shopCat ? "on" : ""}" onclick="shopCat='${c.key}';renderShop()">${c.label}</button>`).join("");
+  const keys = Object.keys(PRODUCTS).filter(k => shopCat === "all" || PRODUCTS[k].cat === shopCat);
   $("shopList").innerHTML = keys.map(productRow).join("") || `<div class="empty">No products in this category yet.</div>`;
   $("btnShopCheckout").disabled = cart.length === 0;
   $("btnShopCheckout").textContent = cart.length ? `Checkout (${cart.length})` : "Checkout";
 }
-
-/* ---------- My Routine (saved on this device) ---------- */
 function renderRoutine() {
   let h = [];
   try { h = JSON.parse(localStorage.getItem("skinmatch_history") || "[]"); } catch (e) {}
-  if (h.length === 0) {
-    $("routineList").innerHTML = `<div class="empty">No saved routine on this device yet.<br>Take a selfie or answer the questionnaire first.</div>`;
-  } else {
-    $("routineList").innerHTML = h.map(item => `
-      <div class="box">
-        <div style="font-size:11px;font-weight:800;color:#4f46e5">${item.date}</div>
+  $("routineList").innerHTML = h.length === 0
+    ? `<div class="empty">No saved routine on this device yet.<br>Take a selfie or answer the questionnaire first.</div>`
+    : h.map(item => `<div class="box">
+        <div style="font-size:10.5px;font-weight:800;color:#4f46e5">${item.date}</div>
         ${item.hero && PRODUCTS[item.hero] ? productRow(item.hero) : ""}
         ${item.opt && PRODUCTS[item.opt] ? productRow(item.opt) : ""}
       </div>`).join("");
-  }
   $("btnRoutineCheckout").disabled = cart.length === 0;
   $("btnRoutineCheckout").textContent = cart.length ? `Checkout (${cart.length})` : "Checkout";
 }
 
 /* ---------- Checkout ---------- */
 function cartTotal() { return cart.reduce((s, k) => s + PRODUCTS[k].price, 0); }
-
 function goCheckout() {
   if (cart.length === 0) { alert("Your cart is empty."); return; }
   $("sumItems").innerHTML = cart.map(k => `<div>${PRODUCTS[k].name} · $${PRODUCTS[k].price.toFixed(2)}</div>`).join("");
@@ -594,54 +611,36 @@ function goCheckout() {
   show("checkout");
   renderPayPal();
 }
-
 function validShip() {
-  return $("shipName").value.trim() && $("shipEmail").value.includes("@") &&
-         $("shipPhone").value.trim() && $("shipAddress").value.trim();
+  return $("shipName").value.trim() && $("shipEmail").value.includes("@") && $("shipPhone").value.trim() && $("shipAddress").value.trim();
 }
-
 function renderPayPal() {
   const box = $("paypalBox");
   box.innerHTML = "";
-  if (!window.paypal) {
-    box.innerHTML = `<p class="note">Loading payment module. Please try again in a moment.</p>`;
-    return;
-  }
+  if (!window.paypal) { box.innerHTML = `<p class="note">Loading payment module. Please try again in a moment.</p>`; return; }
   paypal.Buttons({
     createOrder: (data, actions) => {
-      if (!validShip()) {
-        alert("Please complete your name, email, phone and address.");
-        return Promise.reject(new Error("invalid shipping"));
-      }
+      if (!validShip()) { alert("Please complete your name, email, phone and address."); return Promise.reject(new Error("invalid shipping")); }
       return actions.order.create({ purchase_units: [{ amount: { value: cartTotal().toFixed(2) } }] });
     },
-    onApprove: (data, actions) => actions.order.capture().then(() => {
-      cart = [];
-      show("complete");
-    })
+    onApprove: (data, actions) => actions.order.capture().then(() => { cart = []; show("complete"); })
   }).render("#paypalBox");
 }
 
-/* ---------- Email (sent only when the user asks for it) ---------- */
+/* ---------- Email (only when the user asks) ---------- */
 function sendMail() {
   const to = $("mailIn").value.trim();
   if (!to.includes("@")) { alert("Please enter a valid email address."); return; }
   if (!window.emailjs) { alert("Email service is not available. Please try again later."); return; }
   const hero = PRODUCTS[st.hero];
   const opt = st.opt ? PRODUCTS[st.opt] : null;
-  const params = {
-    to_email: to,
-    email: to,
-    target_person: "For Me",
+  emailjs.send("service_3spn9dv", "template_gr04v5s", {
+    to_email: to, email: to, target_person: "For Me",
     skin_score: st.source === "photo" ? String(st.score) : "Questionnaire recommendation",
     ai_advice: st.advice.replace(/"/g, ""),
-    k_routine: opt ? `Main: ${hero.name} / Also: ${opt.name}` : `Main: ${hero.name}`,
+    k_routine: opt ? `Main: ${hero.name} / Option: ${opt.name}` : `Main: ${hero.name}`,
     product_name: hero.name
-  };
-  emailjs.send("service_3spn9dv", "template_gr04v5s", params).then(
-    () => alert("Sent. Please check your inbox."),
-    () => alert("Email could not be sent. Please try again later.")
-  );
+  }).then(() => alert("Sent. Please check your inbox."), () => alert("Email could not be sent. Please try again later."));
 }
 
 /* ---------- Init ---------- */
