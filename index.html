@@ -3,665 +3,653 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Skintic | Skin Check (skinmatch.kr)</title>
+<title>Skinmatch | K-Beauty Skincare Finder</title>
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", "Segoe UI", Roboto, sans-serif; background: #f1f5f9; min-height: 100vh; display: flex; justify-content: center; align-items: center; padding: 16px; color: #0f172a; }
-  .phone { width: 100%; max-width: 420px; height: 840px; max-height: 95vh; background: #fff; border-radius: 24px; box-shadow: 0 25px 50px -12px rgba(0,0,0,.15); display: flex; flex-direction: column; overflow: hidden; position: relative; }
-  header { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 14px 18px; border-bottom: 1px solid #f1f5f9; }
-  .head-left { display: flex; align-items: center; gap: 8px; }
-  .logo { font-size: 22px; font-weight: 900; background: linear-gradient(135deg, #ec4899, #4f46e5); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; cursor: pointer; }
-  .back { display: none; width: 32px; height: 32px; border-radius: 8px; border: 1px solid #e2e8f0; background: #f8fafc; font-weight: 800; cursor: pointer; }
-  .lang { border: 1px solid #e2e8f0; border-radius: 8px; padding: 5px 8px; font-size: 12px; font-weight: 700; color: #475569; background: #f8fafc; cursor: pointer; }
-  .screen { flex: 1; overflow-y: auto; position: relative; }
-  .view { display: none; padding: 18px 20px 24px; }
-  .view.active { display: block; }
-  .step { font-size: 12px; font-weight: 800; color: #475569; margin: 16px 0 8px; }
-  .section { border: 1px solid #e2e8f0; border-radius: 16px; padding: 14px; margin-bottom: 12px; background: #fff; }
-  .section h4 { font-size: 13px; font-weight: 800; margin-bottom: 8px; }
-  .section .hint { font-size: 11px; color: #94a3b8; margin-bottom: 8px; }
-  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
-  .chip-btn { border: 1px solid #cbd5e1; border-radius: 99px; padding: 7px 12px; font-size: 12px; font-weight: 700; color: #334155; background: #fff; cursor: pointer; }
-  .chip-btn.on { background: #4f46e5; color: #fff; border-color: #4f46e5; }
-  .check-row { display: flex; align-items: center; gap: 10px; padding: 9px 0; font-size: 13px; line-height: 1.4; color: #334155; border-top: 1px solid #f1f5f9; }
-  .check-row:first-of-type { border-top: none; }
-  .check-row input { width: 18px; height: 18px; accent-color: #4f46e5; flex-shrink: 0; }
-  .card { border: 2px dashed #c4b5fd; border-radius: 18px; padding: 18px; background: linear-gradient(135deg, #fff, #f5f3ff); text-align: center; transition: box-shadow .3s; }
-  .card.highlight { box-shadow: 0 0 0 4px #fbcfe8; border-color: #db2777; }
-  .card.box { border: 1px solid #e2e8f0; background: #fff; text-align: left; margin-top: 10px; }
-  .card h3 { font-size: 16px; margin-bottom: 4px; }
-  .card p { font-size: 12px; color: #64748b; margin-bottom: 12px; line-height: 1.5; }
-  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-  .btn { width: 100%; border: none; border-radius: 12px; padding: 13px; font-size: 14px; font-weight: 700; cursor: pointer; color: #fff; background: #0f172a; margin-top: 8px; }
-  .btn:disabled { background: #cbd5e1; cursor: not-allowed; }
-  .btn.alt { background: #334155; }
-  .btn.purple { background: linear-gradient(90deg, #7c3aed, #db2777); }
-  .btn.light { background: #f1f5f9; color: #334155; }
-  .q { margin-bottom: 14px; }
-  .q p { font-size: 13px; font-weight: 700; margin-bottom: 6px; line-height: 1.4; }
-  .opts { display: flex; gap: 6px; }
-  .opts label { flex: 1; text-align: center; border: 1px solid #cbd5e1; border-radius: 10px; padding: 8px 0; font-size: 12px; cursor: pointer; }
-  .opts label:has(input:checked) { background: #4f46e5; color: #fff; border-color: #4f46e5; }
-  .opts input { display: none; }
-  .bar { height: 8px; background: #e2e8f0; border-radius: 99px; overflow: hidden; margin: 6px 0 12px; }
-  .bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #f87171, #dc2626); transition: width 1s; }
-  .chip { display: inline-block; background: #ede9fe; color: #4338ca; font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 99px; margin: 4px 4px 0 0; }
-  .score { display: inline-block; background: linear-gradient(135deg, #7c3aed, #4f46e5); color: #fff; font-size: 26px; font-weight: 800; padding: 10px 16px; border-radius: 14px; }
-  .prod { display: flex; gap: 12px; align-items: center; border: 1px solid #e2e8f0; border-radius: 14px; padding: 12px; margin-top: 8px; }
-  .prod.hero { border: 2px solid #4f46e5; }
-  .prod .stepname { font-size: 11px; font-weight: 800; color: #db2777; }
-  .prod .pname { font-size: 14px; font-weight: 700; margin: 2px 0; }
-  .prod .price { font-size: 14px; font-weight: 800; color: #4f46e5; }
-  .note { font-size: 11px; color: #94a3b8; line-height: 1.5; margin-top: 10px; }
-  input[type=text], input[type=email], input[type=tel], select { width: 100%; padding: 11px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 14px; margin-bottom: 10px; }
-  .overlay { position: absolute; inset: 0; background: rgba(15,23,42,.6); display: none; align-items: center; justify-content: center; z-index: 50; }
-  .overlay.open { display: flex; }
-  .box-modal { background: #fff; border-radius: 18px; padding: 24px; width: 78%; text-align: center; font-weight: 700; font-size: 14px; line-height: 1.5; }
-  .spin { width: 40px; height: 40px; border: 4px solid #e2e8f0; border-top-color: #7c3aed; border-radius: 50%; margin: 0 auto 14px; animation: spin 1s linear infinite; }
-  @keyframes spin { to { transform: rotate(360deg); } }
-  footer { padding: 12px; text-align: center; font-size: 10px; color: #94a3b8; border-top: 1px solid #f1f5f9; line-height: 1.6; }
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"Segoe UI",Roboto,sans-serif;background:#eef2f7;min-height:100vh;display:flex;justify-content:center;align-items:center;padding:16px;color:#0f172a}
+.phone{width:100%;max-width:420px;height:840px;max-height:95vh;background:#fff;border-radius:24px;box-shadow:0 20px 40px -12px rgba(15,23,42,.18);display:flex;flex-direction:column;overflow:hidden;position:relative}
+header{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid #eef2f7;gap:8px}
+.hl{display:flex;align-items:center;gap:8px}
+.logo{font-size:20px;font-weight:900;color:#4f46e5;cursor:pointer;white-space:nowrap;letter-spacing:-.3px}
+.back{display:none;width:30px;height:30px;border-radius:8px;border:1px solid #e2e8f0;background:#f8fafc;font-weight:800;cursor:pointer}
+.hr{display:flex;align-items:center;gap:6px}
+select.lang{border:1px solid #e2e8f0;border-radius:8px;padding:5px 6px;font-size:12px;font-weight:700;background:#f8fafc}
+.pill{border:1px solid #ddd6fe;background:#f5f3ff;color:#6d28d9;border-radius:8px;padding:6px 9px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap}
+.screen{flex:1;overflow-y:auto;position:relative}
+.view{display:none;padding:16px 18px 24px}
+.view.active{display:block}
+.hero{background:linear-gradient(135deg,#f5f3ff,#fdf2f8);border-radius:18px;padding:18px;margin-bottom:12px}
+.badge{display:inline-block;background:#ede9fe;color:#4338ca;font-size:11px;font-weight:800;padding:4px 9px;border-radius:99px}
+.hero h1{font-size:24px;line-height:1.2;margin:10px 0 6px;letter-spacing:-.5px}
+.hero h1 span{color:#4f46e5}
+.hero p{font-size:13px;color:#475569;line-height:1.5}
+.box{border:1px solid #e2e8f0;border-radius:14px;padding:12px 14px;margin-bottom:12px}
+.box h4{font-size:13px;margin-bottom:2px}
+.hint{font-size:11px;color:#94a3b8;margin-bottom:8px;line-height:1.4}
+.chk{display:flex;gap:9px;align-items:center;font-size:13px;padding:7px 0;border-top:1px solid #f1f5f9;cursor:pointer}
+.chk:first-of-type{border-top:none}
+.chk input{width:17px;height:17px;accent-color:#4f46e5}
+.sec{font-size:11px;font-weight:800;letter-spacing:.4px;color:#64748b;margin:14px 0 6px;text-transform:uppercase}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card{border:1px solid #e2e8f0;border-radius:16px;padding:14px;background:#fff;margin-bottom:10px}
+.card h3{font-size:14px;margin-bottom:4px}
+.card p{font-size:11.5px;color:#64748b;line-height:1.45;margin-bottom:10px}
+.card.dash{border:2px dashed #c4b5fd;background:linear-gradient(135deg,#fff,#f5f3ff)}
+.btn{width:100%;border:none;border-radius:12px;padding:12px;font-size:13px;font-weight:700;cursor:pointer;color:#fff;background:#0f172a;margin-top:6px}
+.btn.alt{background:#334155}
+.btn.purple{background:linear-gradient(90deg,#7c3aed,#db2777)}
+.btn.light{background:#f1f5f9;color:#334155}
+.btn:disabled{background:#cbd5e1;cursor:not-allowed}
+.q{margin-bottom:12px}
+.q p{font-size:12.5px;font-weight:700;margin-bottom:5px;line-height:1.4}
+.opts{display:flex;gap:4px}
+.opts label{flex:1;text-align:center;border:1px solid #cbd5e1;border-radius:9px;padding:7px 0;font-size:12px;cursor:pointer}
+.opts label.skip{flex:1.6;color:#64748b}
+.opts label:has(input:checked){background:#4f46e5;color:#fff;border-color:#4f46e5}
+.opts input{display:none}
+.bar{height:8px;background:#e2e8f0;border-radius:99px;overflow:hidden;margin:5px 0 10px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f87171,#dc2626);transition:width 1s}
+.chip{display:inline-block;background:#ede9fe;color:#4338ca;font-size:11px;font-weight:700;padding:4px 9px;border-radius:99px;margin:4px 4px 0 0}
+.score{display:inline-block;background:linear-gradient(135deg,#7c3aed,#4f46e5);color:#fff;font-size:24px;font-weight:800;padding:9px 16px;border-radius:14px}
+.prod{display:flex;gap:10px;align-items:center;border:1px solid #e2e8f0;border-radius:14px;padding:11px;margin-top:8px}
+.prod.hero{border:2px solid #4f46e5}
+.prod .s{font-size:10px;font-weight:800;color:#db2777;text-transform:uppercase}
+.prod .n{font-size:13px;font-weight:700;margin:2px 0}
+.prod .p{font-size:13px;font-weight:800;color:#4f46e5}
+.prod input{width:18px;height:18px;accent-color:#4f46e5;flex-shrink:0}
+.prod .act{margin-left:auto;border:1px solid #cbd5e1;background:#fff;border-radius:8px;padding:6px 9px;font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap}
+.prod .act.on{background:#4f46e5;color:#fff;border-color:#4f46e5}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tab{border:1px solid #cbd5e1;border-radius:99px;padding:5px 11px;font-size:11.5px;font-weight:700;background:#fff;cursor:pointer}
+.tab.on{background:#4f46e5;color:#fff;border-color:#4f46e5}
+input[type=text],input[type=email],input[type=tel]{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:10px;font-size:13px;margin-bottom:9px}
+.note{font-size:11px;color:#94a3b8;line-height:1.5;margin-top:8px}
+.warn{background:#fffbeb;border:1px solid #fde68a;color:#92400e;border-radius:10px;padding:9px 11px;font-size:12px;line-height:1.45;margin-bottom:10px}
+.empty{font-size:12.5px;color:#64748b;text-align:center;padding:24px 8px;line-height:1.5}
+.overlay{position:absolute;inset:0;background:rgba(15,23,42,.6);display:none;align-items:center;justify-content:center;z-index:50}
+.overlay.open{display:flex}
+.modal{background:#fff;border-radius:16px;padding:22px;width:78%;text-align:center;font-weight:700;font-size:14px;line-height:1.5}
+.spin{width:38px;height:38px;border:4px solid #e2e8f0;border-top-color:#7c3aed;border-radius:50%;margin:0 auto 12px;animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+footer{padding:12px 14px;text-align:center;font-size:10px;color:#94a3b8;border-top:1px solid #f1f5f9;line-height:1.7;margin-top:14px}
+footer a{color:#64748b;margin:0 3px;text-decoration:underline;cursor:pointer}
 </style>
 
-<!-- PayPal SDK (client ID is public; the secret is never used in the browser) -->
+<!-- PayPal SDK: client ID is public. The secret is never used in the browser. -->
 <script src="https://www.paypal.com/sdk/js?client-id=BAABCWQEme-XldkNENRRMz2-TL2TT_ZvbPXtRoLpGX5tLsCZOOCZesVbuFcG1Jtk0xIhl_dyakirUysWDk&currency=USD&intent=capture" defer></script>
 <!-- EmailJS -->
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 </head>
 <body>
 <div class="phone">
+
   <header>
-    <div class="head-left">
+    <div class="hl">
       <button class="back" id="btnBack" onclick="goBack()">←</button>
-      <div class="logo" onclick="show('home')">Skintic</div>
+      <div class="logo" onclick="show('home')">Skinmatch</div>
     </div>
-    <select class="lang" id="langSelect" onchange="setLang(this.value)">
-      <option value="en">EN</option>
-      <option value="es">ES</option>
-      <option value="ja">JA</option>
-      <option value="ko">KO</option>
-    </select>
+    <div class="hr">
+      <select class="lang" id="langSel" title="Translations will be added later">
+        <option>EN</option><option>ES</option><option>JA</option><option>KO</option>
+      </select>
+      <button class="pill" onclick="show('routine')">My Routine</button>
+    </div>
   </header>
 
   <div class="screen">
 
-    <!-- 홈 -->
+    <!-- HOME -->
     <section class="view active" id="view-home">
-
-      <!-- 프로필 (선택 입력) -->
-      <div class="section">
-        <h4 data-i18n="profile_title">Your profile</h4>
-        <div class="hint" data-i18n="profile_hint">Optional. You can skip this.</div>
-
-        <div style="margin-bottom:10px">
-          <div class="hint" data-i18n="age_label">Age group</div>
-          <div class="chips" id="ageChips">
-            <button type="button" class="chip-btn" data-val="10s" onclick="pickChip('age', this)">10s</button>
-            <button type="button" class="chip-btn" data-val="20s" onclick="pickChip('age', this)">20s</button>
-            <button type="button" class="chip-btn" data-val="30s" onclick="pickChip('age', this)">30s</button>
-            <button type="button" class="chip-btn" data-val="40s" onclick="pickChip('age', this)">40s</button>
-            <button type="button" class="chip-btn" data-val="50s" onclick="pickChip('age', this)">50s</button>
-            <button type="button" class="chip-btn" data-val="60s+" onclick="pickChip('age', this)">60s+</button>
-          </div>
-        </div>
-
-        <div>
-          <div class="hint" data-i18n="gender_label">Gender</div>
-          <div class="chips" id="genderChips">
-            <button type="button" class="chip-btn" data-val="female" onclick="pickChip('gender', this)">Female</button>
-            <button type="button" class="chip-btn" data-val="male" onclick="pickChip('gender', this)">Male</button>
-            <button type="button" class="chip-btn" data-val="nonbinary" onclick="pickChip('gender', this)">Non-binary</button>
-          </div>
-        </div>
+      <div class="hero">
+        <span class="badge">AI K-Beauty Skincare Finder</span>
+        <h1>Find Your Perfect<br><span>K-Beauty Routine</span></h1>
+        <p>Take a selfie or answer 12 quick questions. We match Korean skincare to your skin and ship it worldwide.</p>
       </div>
 
-      <!-- 안전 질문 (독립 항목) -->
-      <div class="section">
-        <h4 data-i18n="safety_title">Safety check</h4>
-        <div class="hint" data-i18n="safety_hint">Check any that apply. This helps us limit recommendations.</div>
-        <label class="check-row">
-          <input type="checkbox" id="safetyPregnancy" onchange="updateSafety()">
-          <span data-i18n="safety_q1">Are you pregnant or nursing?</span>
-        </label>
-        <label class="check-row">
-          <input type="checkbox" id="safetyMeds" onchange="updateSafety()">
-          <span data-i18n="safety_q2">Are you taking medication that affects your skin?</span>
-        </label>
+      <div class="box">
+        <h4>Safety check</h4>
+        <p class="hint">Check any that apply. We will leave out products that may not suit you.</p>
+        <label class="chk"><input type="checkbox" id="sPreg" onchange="saveSafety()"> I am pregnant or nursing</label>
+        <label class="chk"><input type="checkbox" id="sMeds" onchange="saveSafety()"> I take medication that affects my skin</label>
       </div>
 
-      <!-- 1. 사진 분석 -->
-      <div class="step" data-i18n="step1">1. Photo analysis</div>
-      <div class="card" id="cardPhoto">
-        <h3 data-i18n="photo_title">📸 Camera · Gallery</h3>
-        <p data-i18n="photo_desc">Use a front-facing photo in even light.</p>
-        <div class="row">
-          <button class="btn alt" style="margin-top:0" onclick="$('camInput').click()" data-i18n="btn_camera">📷 Take photo</button>
-          <button class="btn purple" style="margin-top:0" onclick="$('galInput').click()" data-i18n="btn_gallery">🖼️ Choose photo</button>
+      <div class="sec">Get your recommendation</div>
+      <div class="grid2">
+        <div class="card dash">
+          <h3>1. Take a selfie</h3>
+          <p>Front-facing, in even light.</p>
+          <button class="btn alt" onclick="$('camIn').click()">📷 Camera</button>
+        </div>
+        <div class="card dash">
+          <h3>2. Upload a photo</h3>
+          <p>A clear, front-facing photo.</p>
+          <button class="btn purple" onclick="$('galIn').click()">🖼️ Gallery</button>
         </div>
       </div>
-
-      <!-- 2. 설문 분석 -->
-      <div class="step" data-i18n="step2">2. Skin questionnaire</div>
       <div class="card" id="cardSurvey">
-        <h3 data-i18n="survey_title">📝 Skin questionnaire</h3>
-        <p data-i18n="survey_desc">Answer 12 questions for a recommendation in about 1 minute.</p>
-        <button class="btn purple" style="margin-top:0" onclick="openSurvey()" data-i18n="btn_survey">Start questionnaire</button>
+        <h3>3. Skin questionnaire</h3>
+        <p>12 questions, about 1 minute. Skip any you are not sure about.</p>
+        <button class="btn purple" onclick="openSurvey()">Start questionnaire</button>
       </div>
 
-      <input type="file" id="camInput" accept="image/*" capture="user" style="display:none" onchange="onPhoto(event)">
-      <input type="file" id="galInput" accept="image/*" style="display:none" onchange="onPhoto(event)">
+      <div class="sec">Shop</div>
+      <div class="grid2">
+        <div class="card">
+          <h3>4. Shop by category</h3>
+          <p>Toners, serums, ampoules, creams and sunscreens.</p>
+          <button class="btn light" onclick="show('shop')">Shop now</button>
+        </div>
+        <div class="card">
+          <h3>5. Reorder</h3>
+          <p>Buy your saved routine again.</p>
+          <button class="btn light" onclick="show('routine')">My Routine</button>
+        </div>
+      </div>
+
+      <footer>
+        Cosmetic recommendations only. Not a medical diagnosis.<br>
+        <a onclick="alert('Terms of Service: to be published before launch.')">Terms</a> ·
+        <a onclick="alert('Privacy Policy: to be published before launch.')">Privacy</a> ·
+        <a onclick="alert('Refund Policy: to be published before launch.')">Refunds</a><br>
+        © 2026 Skinmatch · skinmatch.kr
+      </footer>
+
+      <input type="file" id="camIn" accept="image/*" capture="user" style="display:none" onchange="onPhoto(event)">
+      <input type="file" id="galIn" accept="image/*" style="display:none" onchange="onPhoto(event)">
     </section>
 
-    <!-- 설문 -->
+    <!-- SURVEY -->
     <section class="view" id="view-survey">
-      <div class="step" data-i18n="survey_heading">Skin questionnaire (12 questions)</div>
+      <div class="sec">Skin questionnaire</div>
       <div id="surveyList"></div>
-      <button class="btn" onclick="submitSurvey()" data-i18n="btn_see_result">See result →</button>
+      <button class="btn" onclick="submitSurvey()">See my result</button>
     </section>
 
-    <!-- 결과 -->
+    <!-- RESULT -->
     <section class="view" id="view-result">
-      <div class="step" id="srcLabel"></div>
-      <div class="card box" style="text-align:center">
+      <div class="sec" id="srcLabel"></div>
+      <div class="box" style="text-align:center">
         <div id="scoreBox"></div>
-        <div id="skinTypeBox" style="font-size:12px;color:#64748b;margin-top:8px"></div>
+        <div id="skinTypeBox" class="note"></div>
       </div>
-
-      <div class="card box" id="metricsBox"></div>
-
-      <div class="card box">
-        <div style="font-size:12px;font-weight:800;color:#475569" data-i18n="concerns_label">Main concerns</div>
+      <div class="box" id="metricsBox"></div>
+      <div id="safetyWarn"></div>
+      <div class="box">
+        <h4>Main concerns</h4>
         <div id="chips"></div>
-        <p id="advice" style="font-size:13px;line-height:1.6;color:#334155;margin-top:10px"></p>
+        <p id="advice" style="font-size:12.5px;line-height:1.55;color:#334155;margin-top:8px"></p>
       </div>
-
-      <div class="step" data-i18n="routine_label">Recommended products</div>
+      <div class="sec">Recommended for you</div>
       <div id="heroBox"></div>
-      <label class="prod" style="cursor:pointer">
-        <input type="checkbox" id="optCheck" onchange="updateBuy()" style="width:18px;height:18px">
-        <div id="optBox" style="flex:1"></div>
-      </label>
-      <button class="btn" id="btnBuy" onclick="goCheckout()">Buy</button>
+      <div id="optBox"></div>
+      <button class="btn" id="btnBuy" onclick="buyRecommended()">Buy</button>
 
-      <div class="step" data-i18n="email_label">Get this result by email (optional)</div>
-      <input type="email" id="mailInput" placeholder="Email (optional)">
-      <button class="btn light" style="margin-top:0" onclick="sendMail()" data-i18n="btn_mail">Email me this result</button>
-
-      <button class="btn light" onclick="show('home')" data-i18n="btn_again">Start again</button>
-      <p class="note" data-i18n="disclaimer_result">This is a cosmetic recommendation, not a medical diagnosis.</p>
+      <div class="sec">Email this result (optional)</div>
+      <input type="email" id="mailIn" placeholder="Email address">
+      <button class="btn light" onclick="sendMail()">Send to my email</button>
+      <button class="btn light" onclick="show('home')">Start again</button>
+      <p class="note">Cosmetic recommendation, not a medical diagnosis.</p>
     </section>
 
-    <!-- 주문 -->
+    <!-- SHOP -->
+    <section class="view" id="view-shop">
+      <div class="sec">Shop by category</div>
+      <div class="tabs" id="catTabs"></div>
+      <div id="shopList"></div>
+      <div class="note">More products will be added from the Silicon2 inventory.</div>
+      <button class="btn" id="btnShopCheckout" onclick="goCheckout()">Checkout</button>
+    </section>
+
+    <!-- MY ROUTINE -->
+    <section class="view" id="view-routine">
+      <div class="sec">My Routine</div>
+      <p class="note" style="margin:0 0 8px">Saved on this device. Cross-device history will be available with account sign-in.</p>
+      <div id="routineList"></div>
+      <button class="btn" id="btnRoutineCheckout" onclick="goCheckout()">Checkout</button>
+    </section>
+
+    <!-- CHECKOUT -->
     <section class="view" id="view-checkout">
-      <div class="step" data-i18n="ship_label">Shipping details (English)</div>
-      <input type="text" id="shipName" placeholder="Full Name (e.g. Jane Doe)">
+      <div class="sec">Shipping details</div>
+      <input type="text" id="shipName" placeholder="Full name">
       <input type="email" id="shipEmail" placeholder="Email (order updates)">
-      <input type="tel" id="shipPhone" placeholder="Phone (e.g. +1 212-555-0199)">
-      <input type="text" id="shipAddress" placeholder="Street, City, Zip Code">
-      <div class="card box">
-        <div style="display:flex;justify-content:space-between;font-size:13px"><span id="sumItems"></span><span id="sumTotal"></span></div>
-        <div style="display:flex;justify-content:space-between;font-size:12px;color:#059669;margin-top:6px"><span>Shipping</span><span>FREE</span></div>
+      <input type="tel" id="shipPhone" placeholder="Phone (with country code)">
+      <input type="text" id="shipAddress" placeholder="Street, city, ZIP / postal code, country">
+      <div class="box">
+        <div id="sumItems" style="font-size:12.5px;line-height:1.5"></div>
+        <div style="display:flex;justify-content:space-between;font-weight:800;margin-top:8px"><span>Total</span><span id="sumTotal"></span></div>
+        <div class="note">Shipping: free</div>
       </div>
-      <div id="paypalBox" style="margin-top:12px"></div>
+      <div id="paypalBox"></div>
     </section>
 
-    <!-- 완료 -->
+    <!-- COMPLETE -->
     <section class="view" id="view-complete">
       <div style="text-align:center;padding-top:40px">
         <div style="font-size:44px">✅</div>
-        <h2 style="font-size:20px;margin:12px 0 8px" data-i18n="complete_title">Your order has been received</h2>
-        <p style="font-size:13px;color:#64748b;line-height:1.6" data-i18n="complete_desc">Shipping details will be sent to your email.</p>
-        <button class="btn" onclick="show('home')" data-i18n="btn_home">Back to start</button>
+        <h2 style="font-size:20px;margin:12px 0 8px">Your order has been received</h2>
+        <p style="font-size:13px;color:#64748b;line-height:1.6">Shipping details will be sent to your email.</p>
+        <button class="btn" onclick="show('home')">Back to start</button>
       </div>
     </section>
 
-    <footer>
-      Skintic · AI Skinmatch (스킨매치컴퍼니) · skinmatch.kr<br>
-      © 2026 AI Skinmatch. Cosmetic recommendations only; not a medical institution.
-    </footer>
   </div>
 
   <div class="overlay" id="loading">
-    <div class="box-modal">
+    <div class="modal">
       <div class="spin"></div>
-      <span data-i18n="loading_text">Analyzing your photo...</span><br>
-      <span style="font-size:12px;color:#64748b;font-weight:500" data-i18n="loading_sub">Please wait a moment</span>
+      Analyzing your photo...<br>
+      <span style="font-size:12px;color:#64748b;font-weight:500">Please wait a moment</span>
     </div>
   </div>
 </div>
 
 <script>
-  const $ = id => document.getElementById(id);
-  const delay = ms => new Promise(r => setTimeout(r, ms));
+const $ = id => document.getElementById(id);
+const delay = ms => new Promise(r => setTimeout(r, ms));
+const HEALTH_HIGH = true;   // Confirm with the first real Pro response
 
-  /* ===================== TEXT DICTIONARY (키 기반) =====================
-     언어별 문구는 여기서만 관리합니다.
-     없는 언어는 영어(en)로 자동 대체됩니다. 번역이 오면 해당 칸만 채우면 됩니다. */
-  const I18N = {
-    profile_title:   { en: "Your profile", ko: "내 프로필" },
-    profile_hint:    { en: "Optional. You can skip this.", ko: "선택 사항입니다. 건너뛰어도 됩니다." },
-    age_label:       { en: "Age group", ko: "연령대" },
-    gender_label:    { en: "Gender", ko: "성별" },
-    safety_title:    { en: "Safety check", ko: "안전 확인" },
-    safety_hint:     { en: "Check any that apply. This helps us limit recommendations.", ko: "해당하는 항목이 있으면 체크해 주세요. 추천 범위를 조정합니다." },
-    safety_q1:       { en: "Are you pregnant or nursing?", ko: "임신 중이거나 수유 중입니까?" },
-    safety_q2:       { en: "Are you taking medication that affects your skin?", ko: "피부에 영향을 주는 약을 복용 중입니까?" },
-    safety_note:     { en: "Because of your answers, we limited recommendations. Please check with a doctor or pharmacist before using any product.", ko: "안전 확인 답변에 따라 추천 범위를 제한했습니다. 제품 사용 전 의사나 약사와 상의해 주세요." },
-    step1:           { en: "1. Photo analysis", ko: "1. 사진 분석" },
-    step2:           { en: "2. Skin questionnaire", ko: "2. 피부 설문" },
-    photo_title:     { en: "📸 Camera · Gallery", ko: "📸 카메라 · 갤러리" },
-    photo_desc:      { en: "Use a front-facing photo in even light.", ko: "밝은 곳에서 정면 얼굴이 보이는 사진을 선택해 주세요." },
-    btn_camera:      { en: "📷 Take photo", ko: "📷 카메라 촬영" },
-    btn_gallery:     { en: "🖼️ Choose photo", ko: "🖼️ 갤러리 선택" },
-    survey_title:    { en: "📝 Skin questionnaire", ko: "📝 피부 설문" },
-    survey_desc:     { en: "Answer 12 questions for a recommendation in about 1 minute.", ko: "12개 질문에 답하면 약 1분 안에 추천을 보여드립니다." },
-    btn_survey:      { en: "Start questionnaire", ko: "설문 시작" },
-    survey_heading:  { en: "Skin questionnaire (12 questions)", ko: "피부 설문 (12문항)" },
-    btn_see_result:  { en: "See result →", ko: "결과 보기 →" },
-    concerns_label:  { en: "Main concerns", ko: "주요 고민" },
-    routine_label:   { en: "Recommended products", ko: "추천 제품" },
-    email_label:     { en: "Get this result by email (optional)", ko: "결과를 이메일로 받기 (선택)" },
-    btn_mail:        { en: "Email me this result", ko: "결과 메일로 받기" },
-    btn_again:       { en: "Start again", ko: "다시 분석하기" },
-    disclaimer_result: { en: "This is a cosmetic recommendation, not a medical diagnosis.", ko: "화장품 추천 정보이며 의학적 진단이 아닙니다." },
-    ship_label:      { en: "Shipping details (English)", ko: "배송 정보 (영문)" },
-    complete_title:  { en: "Your order has been received", ko: "주문이 정상 접수되었습니다" },
-    complete_desc:   { en: "Shipping details will be sent to your email.", ko: "배송 정보는 입력하신 이메일로 안내드립니다." },
-    btn_home:        { en: "Back to start", ko: "처음 화면으로" },
-    loading_text:    { en: "Analyzing your photo...", ko: "사진을 분석 중입니다..." },
-    loading_sub:     { en: "Please wait a moment", ko: "잠시만 기다려 주세요" },
-    fail_title:      { en: "The photo could not be analyzed. The lighting or angle may not be suitable.", ko: "사진 상태가 좋지 않아 분석이 어렵습니다." },
-    fail_guide:      { en: "Please answer the questionnaire below instead.", ko: "아래 설문으로 피부 상태를 확인해 주세요." },
-    src_photo:       { en: "Photo analysis result", ko: "사진 분석 결과" },
-    src_survey:      { en: "Questionnaire-based recommendation", ko: "설문 기반 추천" },
-    no_products:     { en: "No products match your answers. Please check with a professional.", ko: "조건에 맞는 제품이 없습니다. 전문가와 상의해 주세요." }
-  };
+/* PLACEHOLDER PRODUCTS. Replace this object when the Silicon2 feed arrives. */
+const PRODUCTS = {
+  toner: { name: "Anua Azelaic Acid 10 Hyaluron Redness Soothing Serum 30ml", cat: "Serum",   step: "Calming",         price: 14.00 },
+  amp:   { name: "SKIN1004 Madagascar Centella Probio-Cica Intensive Ampoule 95ml", cat: "Ampoule", step: "Barrier repair", price: 11.00 },
+  dark:  { name: "Anua Niacinamide 10% + TXA 4% Dark Spot Correcting Serum 30ml (2ea)", cat: "Serum", step: "Brightening", price: 27.00 }
+};
+const CATS = ["All", "Serum", "Ampoule"];
 
-  let lang = "en";
+const SURVEY = [
+  { t: "How tight does your skin feel 2 hours after washing?", k: "dry" },
+  { t: "How oily do your forehead and nose look by afternoon?", k: "oily" },
+  { t: "How often have you had breakouts in the past month?", k: "acne" },
+  { t: "How easily does your face turn red in cold wind or temperature changes?", k: "sensitivity" },
+  { t: "How visible are the pores on your cheeks?", k: "pores" },
+  { t: "How uneven or dull is your skin tone, or how visible are dark spots?", k: "melanin" },
+  { t: "How much do fine lines around your eyes or mouth bother you?", k: "wrinkle" },
+  { t: "How uncomfortable is your skin without moisturizer?", k: "dry" },
+  { t: "How much does your makeup fade or slide by afternoon?", k: "oily" },
+  { t: "How often does new skincare sting or itch on your skin?", k: "sensitivity" },
+  { t: "How often does your skin look dull or tired by midday?", k: "melanin" },
+  { t: "How much time do you spend outdoors on a typical day?", k: null }
+];
 
-  function t(key) {
-    const entry = I18N[key];
-    if (!entry) return key;
-    return entry[lang] || entry.en || key;
-  }
+const LABEL = { acne: "Acne", sensitivity: "Redness", dry: "Dryness", oily: "Oiliness", pores: "Pores", melanin: "Dark spots", wrinkle: "Fine lines" };
+const ADVICE = {
+  acne: "Breakouts suggest a calming routine may help.",
+  sensitivity: "Redness and sensitivity are high. A soothing routine is recommended.",
+  dry: "Your skin looks dehydrated. A moisturizing routine is recommended.",
+  oily: "Oil output is high. A lightweight, balancing routine may suit you.",
+  pores: "Pore care looks important for you.",
+  melanin: "Dark spots and uneven tone can benefit from brightening care.",
+  wrinkle: "Fine lines can benefit from firming care."
+};
+const SKIN_TYPES = ["Oily", "Dry", "Normal", "Combination"];
 
-  function applyLang() {
-    document.documentElement.lang = lang;
-    document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n); });
-    $("langSelect").value = lang;
-  }
+// Concern -> product rule: first item is the hero for that concern
+const RULES = {
+  acne: ["toner", "amp"], sensitivity: ["toner", "amp"], melanin: ["dark", "amp"],
+  dry: ["amp", "toner"], oily: ["toner", "amp"], pores: ["amp", "toner"], wrinkle: ["amp", "dark"]
+};
 
-  function setLang(value) {
-    lang = value;
-    applyLang();
-  }
+let st = { source: null, score: null, skinType: null, sorted: [], hero: null, opt: null, advice: "" };
+let cart = [];
+let cur = "home", prev = "home";
 
-  /* ===================== STATE ===================== */
-  const SKIN_TYPES = ["지성", "건성", "중성", "복합성"];
-  const HEALTH_HIGH = true;   // 벤더 점수 방향 (첫 실제 테스트 후 확정)
+/* ---------- Views ---------- */
+function show(name) {
+  if (name !== cur) { prev = cur; cur = name; }
+  document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+  $("view-" + name).classList.add("active");
+  $("btnBack").style.display = name === "home" ? "none" : "inline-block";
+  document.querySelector(".screen").scrollTop = 0;
+  if (name === "shop") renderShop();
+  if (name === "routine") renderRoutine();
+}
+function goBack() { show(prev || "home"); }
 
-  const PRODUCTS = {
-    toner: { name: "Anua Azelaic Acid 10 Hyaluron Redness Soothing Serum 30ml", step: "Step 1. Calming", price: 14.00, safety: "check" },
-    amp:   { name: "SKIN1004 Madagascar Centella Probio-Cica Intensive Ampoule 95ml", step: "Step 2. Barrier Repair", price: 11.00, safety: "check" }
-  };
-  // 임시 상품 데이터 (실리콘투 피드를 받으면 PRODUCTS 전체를 교체)
-  // safety: "check" = 성분 확인 필요, "avoid" = 임신·수유 또는 해당 약 복용 시 제외
+/* ---------- Safety (independent item) ---------- */
+function safety() { return { preg: $("sPreg").checked, meds: $("sMeds").checked }; }
+function saveSafety() {
+  try { localStorage.setItem("skinmatch_safety", JSON.stringify(safety())); } catch (e) {}
+}
+function loadSafety() {
+  try {
+    const s = JSON.parse(localStorage.getItem("skinmatch_safety") || "{}");
+    $("sPreg").checked = !!s.preg; $("sMeds").checked = !!s.meds;
+  } catch (e) {}
+}
+// Products flagged "avoid" are removed when a safety answer is "yes" (none flagged yet)
+function filterSafety(keys) {
+  const s = safety();
+  if (!s.preg && !s.meds) return keys;
+  return keys.filter(k => !PRODUCTS[k].avoid);
+}
 
-  const LABEL = { acne: "Acne", sensitivity: "Redness", dry: "Dryness", oily: "Oiliness", pores: "Pores", melanin: "Pigmentation", wrinkle: "Wrinkles" };
+/* ---------- Photo analysis ---------- */
+function showLoading(on) { $("loading").classList.toggle("open", on); }
 
-  const ADVICE = {
-    acne: "Acne signs suggest a calming routine may help.",
-    sensitivity: "Redness and sensitivity are high. A soothing routine is recommended.",
-    dry: "Your skin looks dehydrated. A moisturizing routine is recommended.",
-    oily: "Oil output is high. A lightweight, oil-balancing routine may suit you.",
-    pores: "Pore care looks important for you.",
-    melanin: "Pigmentation care products are being prepared.",
-    wrinkle: "Wrinkle care products are being prepared."
-  };
+function toJpegDataUrl(file, maxSide) {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    const url = URL.createObjectURL(file);
+    img.onload = () => {
+      const s = Math.min(1, maxSide / Math.max(img.width, img.height));
+      const c = document.createElement("canvas");
+      c.width = Math.round(img.width * s);
+      c.height = Math.round(img.height * s);
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url);
+      resolve(c.toDataURL("image/jpeg", 0.9));
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error("photo read failed")); };
+    img.src = url;
+  });
+}
 
-  // 설문 12문항 (직접 설계)
-  const SURVEY = [
-    { t: "세안 후 2시간쯤 지나면 피부가 얼마나 당기나요?", k: "dry" },
-    { t: "오후 이마와 코 주변이 얼마나 번들거리나요?", k: "oily" },
-    { t: "최근 한 달 동안 트러블(여드름)이 얼마나 자주 났나요?", k: "acne" },
-    { t: "찬바람이나 온도 변화에 얼굴이 얼마나 쉽게 붉어지나요?", k: "sensitivity" },
-    { t: "볼 부위의 모공이 얼마나 눈에 띄나요?", k: "pores" },
-    { t: "얼굴 톤이 칙칙하거나 색소 자국이 얼마나 보이나요?", k: "melanin" },
-    { t: "웃을 때 눈가나 입가 주름이 얼마나 신경 쓰이나요?", k: "wrinkle" },
-    { t: "수분 크림을 바르지 않으면 얼마나 불편한가요?", k: "dry" },
-    { t: "오후가 되면 화장이 얼마나 번지거나 무너지나요?", k: "oily" },
-    { t: "새 화장품을 쓰면 따가움이나 가려움이 얼마나 자주 있나요?", k: "sensitivity" },
-    { t: "하루 중 야외 활동이 얼마나 되나요?", k: null },
-    { t: "임신·수유 중이거나 피부에 영향을 주는 약을 드시고 있나요?", k: "safety", yesno: true }
+async function analyzePhoto(file) {
+  const imageBase64 = await toJpegDataUrl(file, 1280);
+  const res = await fetch("/api/skin-analysis", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ imageBase64 })
+  });
+  const json = await res.json().catch(() => ({}));
+  if (!res.ok || !json.result) throw new Error(json.message || json.error_msg || ("HTTP " + res.status));
+  return json.result;
+}
+
+function vendorConcerns(s) {
+  const map = [
+    ["acne", s.acne_score], ["sensitivity", s.sensitivity_score], ["dry", s.water_score],
+    ["oily", s.oily_intensity_score], ["pores", s.pores_score],
+    ["melanin", s.melanin_score], ["wrinkle", s.wrinkle_score]
   ];
+  return map
+    .filter(([, v]) => typeof v === "number" && !isNaN(v))
+    .map(([key, v]) => ({ key, c: HEALTH_HIGH ? 100 - v : v }));
+}
 
-  let state = {
-    source: null, score: null, skinType: null, concerns: [], picks: [], advice: "", optKey: null,
-    profile: { age: null, gender: null },
-    safety: { pregnancy: false, meds: false }
-  };
-
-  /* ===================== VIEW ===================== */
-  function show(name) {
-    document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
-    $("view-" + name).classList.add("active");
-    $("btnBack").style.display = name === "home" ? "none" : "inline-block";
-    document.querySelector(".screen").scrollTop = 0;
-  }
-
-  function goBack() {
-    const cur = document.querySelector(".view.active").id.replace("view-", "");
-    if (cur === "checkout") show("result");
-    else show("home");
-  }
-
-  function showLoading(on) { $("loading").classList.toggle("open", on); }
-
-  /* ===================== PROFILE & SAFETY ===================== */
-  function pickChip(group, el) {
-    const wasOn = el.classList.contains("on");
-    const container = group === "age" ? $("ageChips") : $("genderChips");
-    container.querySelectorAll(".chip-btn").forEach(b => b.classList.remove("on"));
-    if (wasOn) {
-      state.profile[group] = null;   // 다시 누르면 선택 해제
-    } else {
-      el.classList.add("on");
-      state.profile[group] = el.dataset.val;
-    }
-  }
-
-  function updateSafety() {
-    state.safety.pregnancy = $("safetyPregnancy").checked;
-    state.safety.meds = $("safetyMeds").checked;
-  }
-
-  /* ===================== PHOTO ===================== */
-  function toJpegDataUrl(file, maxSide) {
-    return new Promise((resolve, reject) => {
-      const img = new Image();
-      const url = URL.createObjectURL(file);
-      img.onload = () => {
-        const s = Math.min(1, maxSide / Math.max(img.width, img.height));
-        const c = document.createElement("canvas");
-        c.width = Math.round(img.width * s);
-        c.height = Math.round(img.height * s);
-        c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
-        URL.revokeObjectURL(url);
-        resolve(c.toDataURL("image/jpeg", 0.9));
-      };
-      img.onerror = () => { URL.revokeObjectURL(url); reject(new Error("photo read failed")); };
-      img.src = url;
+async function onPhoto(e) {
+  const file = e.target.files && e.target.files[0];
+  e.target.value = "";
+  if (!file) return;
+  showLoading(true);
+  try {
+    const [r] = await Promise.all([analyzePhoto(file), delay(2500)]);
+    const s = r.score_info || {};
+    const total = Number(s.total_score);
+    const concerns = vendorConcerns(s);
+    if (!Number.isFinite(total) || concerns.length === 0) throw new Error("no score");
+    showLoading(false);
+    renderResult({
+      source: "photo",
+      score: Math.round(total),
+      skinType: SKIN_TYPES[r.skin_type?.skin_type] ?? null,
+      concerns
     });
-  }
-
-  async function analyzePhoto(file) {
-    const imageBase64 = await toJpegDataUrl(file, 1280);
-    const res = await fetch("/api/skin-analysis", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ imageBase64 })
-    });
-    const json = await res.json().catch(() => ({}));
-    if (!res.ok || !json.result) {
-      throw new Error(json.message || json.error_msg || ("HTTP " + res.status));
-    }
-    return json.result;
-  }
-
-  // 벤더 점수 → 고민 점수 (높을수록 주의)
-  function vendorConcerns(s) {
-    const map = [
-      ["acne", s.acne_score], ["sensitivity", s.sensitivity_score], ["dry", s.water_score],
-      ["oily", s.oily_intensity_score], ["pores", s.pores_score],
-      ["melanin", s.melanin_score], ["wrinkle", s.wrinkle_score]
-    ];
-    return map
-      .filter(([, v]) => typeof v === "number" && !isNaN(v))
-      .map(([key, v]) => ({ key, c: HEALTH_HIGH ? 100 - v : v }));
-  }
-
-  async function onPhoto(e) {
-    const file = e.target.files && e.target.files[0];
-    e.target.value = "";
-    if (!file) return;
-
-    showLoading(true);
-    try {
-      const [r] = await Promise.all([analyzePhoto(file), delay(2500)]);
-      const s = r.score_info || {};
-      const total = Number(s.total_score);
-      const concerns = vendorConcerns(s);
-      if (!Number.isFinite(total) || concerns.length === 0) throw new Error("no score");
-
-      showLoading(false);
-      renderResult({
-        source: "photo",
-        score: Math.round(total),
-        skinType: SKIN_TYPES[r.skin_type?.skin_type] ?? null,
-        concerns
-      });
-    } catch (err) {
-      console.warn("analysis failed:", err);
-      showLoading(false);
-      failGuide();
-    }
-  }
-
-  function failGuide() {
-    alert(t("fail_title") + "\n" + t("fail_guide"));
+  } catch (err) {
+    console.warn("analysis failed:", err);
+    showLoading(false);
+    alert("The photo could not be analyzed. The lighting or angle may not be suitable.\nPlease answer the questionnaire instead.");
     const card = $("cardSurvey");
-    card.classList.add("highlight");
     card.scrollIntoView({ behavior: "smooth", block: "center" });
-    setTimeout(() => card.classList.remove("highlight"), 4000);
+    card.style.boxShadow = "0 0 0 4px #fbcfe8";
+    setTimeout(() => card.style.boxShadow = "", 4000);
   }
+}
 
-  /* ===================== SURVEY ===================== */
-  function buildSurvey() {
-    $("surveyList").innerHTML = SURVEY.map((item, i) => {
-      if (item.yesno) {
-        return `<div class="q"><p>${i + 1}. ${item.t}</p>
-          <div class="opts">
-            <label><input type="radio" name="q${i}" value="1"><span>예</span></label>
-            <label><input type="radio" name="q${i}" value="0"><span>아니오</span></label>
-          </div></div>`;
-      }
-      return `<div class="q"><p>${i + 1}. ${item.t}</p>
-        <div class="opts">
-          ${[1, 2, 3, 4, 5].map(v => `<label><input type="radio" name="q${i}" value="${v}"><span>${v}</span></label>`).join("")}
-        </div></div>`;
-    }).join("");
-  }
+/* ---------- Questionnaire ---------- */
+function buildSurvey() {
+  $("surveyList").innerHTML = SURVEY.map((item, i) => `
+    <div class="q"><p>${i + 1}. ${item.t}</p>
+      <div class="opts">
+        ${[1, 2, 3, 4, 5].map(v => `<label><input type="radio" name="q${i}" value="${v}"><span>${v}</span></label>`).join("")}
+        <label class="skip"><input type="radio" name="q${i}" value="0"><span>Skip</span></label>
+      </div>
+    </div>`).join("");
+}
 
-  function openSurvey() {
-    if (!$("surveyList").innerHTML) buildSurvey();
-    show("survey");
-  }
+function openSurvey() {
+  if (!$("surveyList").innerHTML) buildSurvey();
+  show("survey");
+}
 
-  function submitSurvey() {
-    const vals = [];
-    for (let i = 0; i < SURVEY.length; i++) {
-      const checked = document.querySelector(`input[name="q${i}"]:checked`);
-      if (!checked) { alert(`${i + 1}번 문항에 답해 주세요.`); return; }
-      vals.push(Number(checked.value));
-    }
-
-    const sums = {};
-    SURVEY.forEach((item, i) => {
-      if (!item.k || item.yesno) return;
-      sums[item.k] = sums[item.k] || { total: 0, n: 0 };
-      sums[item.k].total += vals[i];
+function submitSurvey() {
+  const sums = {};
+  let answered = 0;
+  SURVEY.forEach((item, i) => {
+    const c = document.querySelector(`input[name="q${i}"]:checked`);
+    if (!c) return;
+    const v = Number(c.value);
+    if (v === 0) return;            // skipped: excluded from scoring
+    answered++;
+    if (item.k) {
+      sums[item.k] = sums[item.k] || { t: 0, n: 0 };
+      sums[item.k].t += v;
       sums[item.k].n += 1;
-    });
-    const concerns = Object.entries(sums).map(([key, o]) => ({ key, c: (o.total / o.n) * 20 }));
-
-    // 설문의 임신·수유/약 복용 답변은 프로필 안전 질문과 함께 반영
-    if (vals[SURVEY.length - 1] === 1) {
-      state.safety.pregnancy = true;
-      state.safety.meds = true;
     }
+  });
+  if (answered === 0) { alert("Please answer at least one question."); return; }
+  const concerns = Object.entries(sums).map(([k, o]) => ({ key: k, c: (o.t / o.n) * 20 }));
+  if (concerns.length === 0) { alert("Please answer at least one skin question."); return; }
+  renderResult({ source: "survey", score: null, skinType: null, concerns });
+}
 
-    renderResult({ source: "survey", score: null, skinType: null, concerns });
-  }
+/* ---------- Result ---------- */
+function isBlocked(k) { return filterSafety([k]).length === 0; }
 
-  /* ===================== RECOMMENDATION RULES ===================== */
-  function pickProducts(topKey) {
-    if (topKey === "acne" || topKey === "sensitivity") return { hero: "toner", opt: "amp" };
-    return { hero: "amp", opt: "toner" };
-  }
+function renderResult({ source, score, skinType, concerns }) {
+  const sorted = [...concerns].sort((a, b) => b.c - a.c);
+  const top = sorted.slice(0, 2);
+  const s = safety();
 
-  // 안전 답변에 따라 추천 목록에서 제외
-  function applySafety(keys) {
-    const restricted = state.safety.pregnancy || state.safety.meds;
-    if (!restricted) return keys;
-    return keys.filter(k => PRODUCTS[k].safety !== "avoid");
-  }
+  const pool = filterSafety(RULES[top[0]?.key] || ["amp", "toner"]);
+  const hero = pool[0] || null;
 
-  /* ===================== RESULT ===================== */
-  function renderResult({ source, score, skinType, concerns }) {
-    const sorted = [...concerns].sort((a, b) => b.c - a.c);
-    const top2 = sorted.slice(0, 2);
-    const rule = pickProducts(top2[0]?.key);
-    const pool = applySafety([rule.hero, rule.opt]);
-    const hero = pool[0] ?? null;
-    const opt = pool[1] ?? null;
+  // Option = the product for the SECOND concern (not a routine add-on)
+  const secondKey = top[1] ? (RULES[top[1].key] || [])[0] : null;
+  let opt = null;
+  if (secondKey && secondKey !== hero && !isBlocked(secondKey)) opt = secondKey;
+  else opt = pool.find(k => k !== hero) || null;
 
-    const safetyOn = state.safety.pregnancy || state.safety.meds;
-    let advice = top2.map(c => ADVICE[c.key]).filter(Boolean).join(" ");
-    if (safetyOn) advice = t("safety_note") + " " + advice;
-    advice += " This is a cosmetic recommendation, not a medical diagnosis.";
+  let advice = top.map(c => ADVICE[c.key]).filter(Boolean).join(" ");
+  advice += " This is a cosmetic recommendation, not a medical diagnosis.";
 
-    state = { ...state, source, score, skinType, concerns: sorted, picks: pool, advice, optKey: opt };
+  st = { source, score, skinType, sorted, hero, opt, advice };
 
-    $("srcLabel").textContent = source === "photo" ? t("src_photo") : t("src_survey");
-    $("scoreBox").innerHTML = source === "photo"
-      ? `<span class="score">${score}</span><div style="font-size:11px;color:#64748b;margin-top:4px">Skin Score / 100</div>`
-      : `<div style="font-size:18px;font-weight:800;color:#4338ca">${t("src_survey")}</div>`;
-    $("skinTypeBox").textContent = skinType ? `Skin type: ${skinType}` : "";
+  $("srcLabel").textContent = source === "photo" ? "Photo analysis result" : "Questionnaire-based recommendation";
+  $("scoreBox").innerHTML = source === "photo"
+    ? `<span class="score">${score}</span><div style="font-size:11px;color:#64748b;margin-top:4px">Skin Score / 100</div>`
+    : `<div style="font-size:17px;font-weight:800;color:#4338ca">Questionnaire recommendation</div>`;
+  $("skinTypeBox").textContent = skinType ? `Skin type: ${skinType}` : "";
 
-    $("metricsBox").innerHTML = `
-      <div style="font-size:12px;font-weight:800;color:#475569">${t("concerns_label")}</div>
-      ${sorted.map(c => `
-        <div style="margin-top:10px;font-size:13px;font-weight:700">${LABEL[c.key] || c.key}</div>
-        <div class="bar"><i data-w="${Math.round(c.c)}"></i></div>`).join("")}`;
-    requestAnimationFrame(() => requestAnimationFrame(() => {
-      document.querySelectorAll("#metricsBox .bar i").forEach(i => i.style.width = i.dataset.w + "%");
-    }));
+  $("metricsBox").innerHTML = `
+    <h4>Concern levels (higher = more attention needed)</h4>
+    ${sorted.map(c => `
+      <div style="margin-top:9px;font-size:13px;font-weight:700">${LABEL[c.key] || c.key}</div>
+      <div class="bar"><i data-w="${Math.round(c.c)}"></i></div>`).join("")}`;
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    document.querySelectorAll("#metricsBox .bar i").forEach(i => i.style.width = i.dataset.w + "%");
+  }));
 
-    $("chips").innerHTML = top2.map(c => `<span class="chip">${LABEL[c.key] || c.key}</span>`).join("");
-    $("advice").textContent = advice;
+  $("safetyWarn").innerHTML = (s.preg || s.meds)
+    ? `<div class="warn">Because of your safety answers, please check with a doctor or pharmacist before using any product.</div>` : "";
 
-    if (!hero) {
-      $("heroBox").innerHTML = `<p class="note">${t("no_products")}</p>`;
-      $("optBox").innerHTML = "";
-      $("optCheck").disabled = true;
-      $("btnBuy").disabled = true;
-      $("btnBuy").textContent = t("no_products");
-      show("result");
-      return;
-    }
+  $("chips").innerHTML = top.map(c => `<span class="chip">${LABEL[c.key] || c.key}</span>`).join("");
+  $("advice").textContent = advice;
 
+  if (!hero) {
+    $("heroBox").innerHTML = `<div class="empty">No products match your answers. Please check with a professional.</div>`;
+    $("optBox").innerHTML = "";
+    $("btnBuy").disabled = true;
+  } else {
     const h = PRODUCTS[hero];
     $("heroBox").innerHTML = `
       <div class="prod hero">
         <div style="flex:1">
-          <div class="stepname">HERO · ${h.step}</div>
-          <div class="pname">${h.name}</div>
-          <div class="price">$${h.price.toFixed(2)}</div>
+          <div class="s">Main · ${h.step}</div>
+          <div class="n">${h.name}</div>
+          <div class="p">$${h.price.toFixed(2)}</div>
         </div>
       </div>`;
-
     if (opt) {
       const o = PRODUCTS[opt];
       $("optBox").innerHTML = `
-        <div class="stepname">Optional add-on</div>
-        <div class="pname">${o.name}</div>
-        <div class="price">+ $${o.price.toFixed(2)}</div>`;
-      $("optCheck").disabled = false;
+        <div class="prod">
+          <input type="checkbox" id="optChk" onchange="updateBuyLabel()">
+          <div style="flex:1">
+            <div class="s">Also for ${LABEL[top[1].key]}</div>
+            <div class="n">${o.name}</div>
+            <div class="p">+ $${o.price.toFixed(2)}</div>
+          </div>
+        </div>`;
     } else {
       $("optBox").innerHTML = "";
-      $("optCheck").disabled = true;
     }
-    $("optCheck").checked = false;
     $("btnBuy").disabled = false;
-    updateBuy();
-
-    $("mailInput").value = "";
-    show("result");
   }
+  updateBuyLabel();
+  saveHistory();
+  $("mailIn").value = "";
+  show("result");
+}
 
-  function totalPrice() {
-    if (!state.picks.length) return 0;
-    let total = PRODUCTS[state.picks[0]].price;
-    if ($("optCheck").checked && state.optKey) total += PRODUCTS[state.optKey].price;
-    return total;
+function updateBuyLabel() {
+  const total = (st.hero ? PRODUCTS[st.hero].price : 0) +
+    (($("optChk") && $("optChk").checked && st.opt) ? PRODUCTS[st.opt].price : 0);
+  $("btnBuy").textContent = `Buy · $${total.toFixed(2)}`;
+}
+
+function saveHistory() {
+  try {
+    const h = JSON.parse(localStorage.getItem("skinmatch_history") || "[]");
+    h.unshift({ date: new Date().toLocaleDateString("en-US"), hero: st.hero, opt: st.opt });
+    localStorage.setItem("skinmatch_history", JSON.stringify(h.slice(0, 10)));
+  } catch (e) {}
+}
+
+function buyRecommended() {
+  cart = [];
+  if (st.hero) cart.push(st.hero);
+  if ($("optChk") && $("optChk").checked && st.opt) cart.push(st.opt);
+  goCheckout();
+}
+
+/* ---------- Shop & cart ---------- */
+function toggleCart(k) {
+  cart = cart.includes(k) ? cart.filter(x => x !== k) : [...cart, k];
+  if (cur === "shop") renderShop();
+  if (cur === "routine") renderRoutine();
+}
+
+function productRow(k) {
+  const p = PRODUCTS[k];
+  const on = cart.includes(k);
+  return `
+    <div class="prod">
+      <div style="flex:1">
+        <div class="s">${p.cat} · ${p.step}</div>
+        <div class="n">${p.name}</div>
+        <div class="p">$${p.price.toFixed(2)}</div>
+      </div>
+      <button class="act ${on ? "on" : ""}" onclick="toggleCart('${k}')">${on ? "Added" : "Add"}</button>
+    </div>`;
+}
+
+let shopCat = "All";
+function renderShop() {
+  $("catTabs").innerHTML = CATS.map(c =>
+    `<button class="tab ${c === shopCat ? "on" : ""}" onclick="shopCat='${c}';renderShop()">${c}</button>`).join("");
+  const keys = Object.keys(PRODUCTS).filter(k => shopCat === "All" || PRODUCTS[k].cat === shopCat);
+  $("shopList").innerHTML = keys.map(productRow).join("") || `<div class="empty">No products in this category yet.</div>`;
+  $("btnShopCheckout").disabled = cart.length === 0;
+  $("btnShopCheckout").textContent = cart.length ? `Checkout (${cart.length})` : "Checkout";
+}
+
+/* ---------- My Routine (saved on this device) ---------- */
+function renderRoutine() {
+  let h = [];
+  try { h = JSON.parse(localStorage.getItem("skinmatch_history") || "[]"); } catch (e) {}
+  if (h.length === 0) {
+    $("routineList").innerHTML = `<div class="empty">No saved routine on this device yet.<br>Take a selfie or answer the questionnaire first.</div>`;
+  } else {
+    $("routineList").innerHTML = h.map(item => `
+      <div class="box">
+        <div style="font-size:11px;font-weight:800;color:#4f46e5">${item.date}</div>
+        ${item.hero && PRODUCTS[item.hero] ? productRow(item.hero) : ""}
+        ${item.opt && PRODUCTS[item.opt] ? productRow(item.opt) : ""}
+      </div>`).join("");
   }
+  $("btnRoutineCheckout").disabled = cart.length === 0;
+  $("btnRoutineCheckout").textContent = cart.length ? `Checkout (${cart.length})` : "Checkout";
+}
 
-  function updateBuy() {
-    $("btnBuy").textContent = `Buy · $${totalPrice().toFixed(2)}`;
+/* ---------- Checkout ---------- */
+function cartTotal() { return cart.reduce((s, k) => s + PRODUCTS[k].price, 0); }
+
+function goCheckout() {
+  if (cart.length === 0) { alert("Your cart is empty."); return; }
+  $("sumItems").innerHTML = cart.map(k => `<div>${PRODUCTS[k].name} · $${PRODUCTS[k].price.toFixed(2)}</div>`).join("");
+  $("sumTotal").textContent = `$${cartTotal().toFixed(2)}`;
+  if ($("mailIn").value.includes("@")) $("shipEmail").value = $("mailIn").value.trim();
+  show("checkout");
+  renderPayPal();
+}
+
+function validShip() {
+  return $("shipName").value.trim() && $("shipEmail").value.includes("@") &&
+         $("shipPhone").value.trim() && $("shipAddress").value.trim();
+}
+
+function renderPayPal() {
+  const box = $("paypalBox");
+  box.innerHTML = "";
+  if (!window.paypal) {
+    box.innerHTML = `<p class="note">Loading payment module. Please try again in a moment.</p>`;
+    return;
   }
+  paypal.Buttons({
+    createOrder: (data, actions) => {
+      if (!validShip()) {
+        alert("Please complete your name, email, phone and address.");
+        return Promise.reject(new Error("invalid shipping"));
+      }
+      return actions.order.create({ purchase_units: [{ amount: { value: cartTotal().toFixed(2) } }] });
+    },
+    onApprove: (data, actions) => actions.order.capture().then(() => {
+      cart = [];
+      show("complete");
+    })
+  }).render("#paypalBox");
+}
 
-  /* ===================== EMAIL (입력한 경우에만 발송) ===================== */
-  function sendMail() {
-    const to = $("mailInput").value.trim();
-    if (!to.includes("@")) { alert("Please enter a valid email address."); return; }
-    if (!window.emailjs) { alert("Email service is not available. Please try again later."); return; }
+/* ---------- Email (sent only when the user asks for it) ---------- */
+function sendMail() {
+  const to = $("mailIn").value.trim();
+  if (!to.includes("@")) { alert("Please enter a valid email address."); return; }
+  if (!window.emailjs) { alert("Email service is not available. Please try again later."); return; }
+  const hero = PRODUCTS[st.hero];
+  const opt = st.opt ? PRODUCTS[st.opt] : null;
+  const params = {
+    to_email: to,
+    email: to,
+    target_person: "For Me",
+    skin_score: st.source === "photo" ? String(st.score) : "Questionnaire recommendation",
+    ai_advice: st.advice.replace(/"/g, ""),
+    k_routine: opt ? `Main: ${hero.name} / Also: ${opt.name}` : `Main: ${hero.name}`,
+    product_name: hero.name
+  };
+  emailjs.send("service_3spn9dv", "template_gr04v5s", params).then(
+    () => alert("Sent. Please check your inbox."),
+    () => alert("Email could not be sent. Please try again later.")
+  );
+}
 
-    const hero = PRODUCTS[state.picks[0]];
-    const opt = state.optKey ? PRODUCTS[state.optKey] : null;
-    const params = {
-      to_email: to,
-      email: to,
-      target_person: "For Me",
-      skin_score: state.source === "photo" ? String(state.score) : "Questionnaire recommendation",
-      ai_advice: state.advice.replace(/"/g, ""),
-      k_routine: opt ? `Hero: ${hero.name} / Option: ${opt.name}` : `Hero: ${hero.name}`,
-      product_name: hero.name
-    };
-    emailjs.send("service_3spn9dv", "template_gr04v5s", params).then(
-      () => alert("Sent. Please check your inbox."),
-      () => alert("Email could not be sent. Please try again later.")
-    );
-  }
-
-  /* ===================== CHECKOUT ===================== */
-  function goCheckout() {
-    const hero = PRODUCTS[state.picks[0]];
-    const opt = $("optCheck").checked && state.optKey ? PRODUCTS[state.optKey] : null;
-    $("sumItems").textContent = hero.name + (opt ? " + " + opt.name : "");
-    $("sumTotal").textContent = `$${totalPrice().toFixed(2)}`;
-    if ($("mailInput").value.includes("@")) $("shipEmail").value = $("mailInput").value.trim();
-    show("checkout");
-    renderPayPal();
-  }
-
-  function validShip() {
-    return $("shipName").value.trim() && $("shipEmail").value.includes("@") &&
-           $("shipPhone").value.trim() && $("shipAddress").value.trim();
-  }
-
-  function renderPayPal() {
-    const box = $("paypalBox");
-    box.innerHTML = "";
-    if (!window.paypal) {
-      box.innerHTML = '<p class="note">Loading payment module. Please try again in a moment.</p>';
-      return;
-    }
-    paypal.Buttons({
-      createOrder: (data, actions) => {
-        if (!validShip()) {
-          alert("Please complete your name, email, phone, and address.");
-          return Promise.reject(new Error("invalid shipping"));
-        }
-        return actions.order.create({ purchase_units: [{ amount: { value: totalPrice().toFixed(2) } }] });
-      },
-      onApprove: (data, actions) => actions.order.capture().then(() => show("complete"))
-    }).render("#paypalBox");
-  }
-
-  /* ===================== INIT ===================== */
-  window.addEventListener("load", () => {
-    if (window.emailjs) emailjs.init("-Fd64qAd0sSl9J9gL");
-    applyLang();
-  });
+/* ---------- Init ---------- */
+window.addEventListener("load", () => {
+  loadSafety();
+  if (window.emailjs) emailjs.init("-Fd64qAd0sSl9J9gL");
+  show("home");
+});
 </script>
 </body>
 </html>
