@@ -5,83 +5,76 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Skintic | K-Beauty Plan Finder</title>
 <style>
-:root{
-  --bg:#FBF7F2; --card:#FFFFFF; --ink:#2A2624; --muted:#8C827A; --line:#EAE2D9;
-  --accent:#E7A0A0; --accent-soft:#F8E4E4; --accent-ink:#7A3B3B; --btn:#2A2624; --btn-ink:#FBF7F2;
-}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:-apple-system,"Segoe UI",Roboto,sans-serif;background:#EDE6DD;min-height:100vh;display:flex;justify-content:center;align-items:center;padding:16px;color:var(--ink)}
-.phone{width:100%;max-width:420px;height:840px;max-height:95vh;background:var(--bg);border-radius:24px;box-shadow:0 20px 40px -12px rgba(42,38,36,.22);display:flex;flex-direction:column;overflow:hidden;position:relative}
-header{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--card)}
-.logo{font-size:20px;font-weight:800;letter-spacing:-.3px;cursor:pointer}
+body{font-family:-apple-system,"Segoe UI",Roboto,sans-serif;background:#eef2f7;min-height:100vh;display:flex;justify-content:center;align-items:center;padding:16px;color:#0f172a}
+.phone{width:100%;max-width:420px;height:840px;max-height:95vh;background:#fff;border-radius:24px;box-shadow:0 20px 40px -12px rgba(15,23,42,.18);display:flex;flex-direction:column;overflow:hidden;position:relative}
+header{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid #eef2f7}
+.logo{font-size:20px;font-weight:900;color:#4f46e5;cursor:pointer}
 .hr{display:flex;align-items:center;gap:6px}
-.back{display:none;width:30px;height:30px;border-radius:8px;border:1px solid var(--line);background:var(--card);font-weight:800;cursor:pointer;margin-right:8px;color:var(--ink)}
-select.lang{border:1px solid var(--line);border-radius:8px;padding:5px 6px;font-size:12px;font-weight:700;background:var(--card);color:var(--ink)}
-.pill{border:1px solid var(--accent);background:var(--accent-soft);color:var(--accent-ink);border-radius:8px;padding:6px 9px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap}
+.back{display:none;width:30px;height:30px;border-radius:8px;border:1px solid #e2e8f0;background:#f8fafc;font-weight:800;cursor:pointer;margin-right:8px}
+select.lang{border:1px solid #e2e8f0;border-radius:8px;padding:5px 6px;font-size:12px;font-weight:700;background:#f8fafc}
+.pill{border:1px solid #ddd6fe;background:#f5f3ff;color:#6d28d9;border-radius:8px;padding:6px 9px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap}
 .screen{flex:1;overflow-y:auto;position:relative}
-.view{display:none;padding:16px 16px 24px}
+.view{display:none;padding:16px 18px 24px}
 .view.active{display:block}
-.hero{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:14px}
-.badge{display:inline-block;background:var(--accent-soft);color:var(--accent-ink);font-size:10px;font-weight:800;padding:4px 9px;border-radius:99px;letter-spacing:.3px}
+.hero{background:linear-gradient(135deg,#f5f3ff,#fdf2f8);border-radius:18px;padding:18px;margin-bottom:14px}
+.badge{display:inline-block;background:#ede9fe;color:#4338ca;font-size:10px;font-weight:800;padding:4px 9px;border-radius:99px}
 .hero h1{font-size:24px;line-height:1.2;margin:10px 0 6px;letter-spacing:-.4px}
-.hero h1 span{color:var(--accent-ink)}
-.hero p{font-size:13px;color:var(--muted);line-height:1.5}
+.hero h1 span{color:#4f46e5}
+.hero p{font-size:13px;color:#475569;line-height:1.5}
 .steps{display:flex;gap:6px;margin-top:12px}
-.steps div{flex:1;text-align:center;font-size:10.5px;font-weight:700;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:7px 2px;color:var(--ink)}
-.steps b{display:block;font-size:13px;color:var(--accent-ink)}
-.sec{font-size:11px;font-weight:800;letter-spacing:.5px;color:var(--muted);margin:16px 0 8px;text-transform:uppercase}
-.flow{display:flex;align-items:stretch;gap:4px;margin-bottom:10px}
-.flow .arr{flex:0 0 auto;align-self:center;font-size:16px;font-weight:800;color:var(--accent-ink)}
-.card{border:1px solid var(--line);border-radius:16px;padding:12px;background:var(--card);display:flex;flex-direction:column}
-.card.mini{flex:1;min-width:0;min-height:150px}
-.card h3{font-size:13px;margin-bottom:3px}
-.card p{font-size:11px;color:var(--muted);line-height:1.4;margin-bottom:8px;flex:1}
-.num{display:inline-block;width:20px;height:20px;line-height:20px;text-align:center;border-radius:50%;background:var(--accent-soft);color:var(--accent-ink);font-size:11px;font-weight:800;margin-bottom:6px}
+.steps div{flex:1;text-align:center;font-size:10.5px;font-weight:700;background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:7px 2px}
+.steps b{display:block;font-size:13px;color:#4f46e5}
+.sec{font-size:11px;font-weight:800;letter-spacing:.4px;color:#64748b;margin:14px 0 6px;text-transform:uppercase}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.card.wide{min-height:130px}
-.card.wide p{font-size:11.5px}
-.btn{width:100%;border:none;border-radius:12px;padding:11px 8px;font-size:12.5px;font-weight:700;cursor:pointer;color:var(--btn-ink);background:var(--btn);margin-top:4px}
-.btn.accent{background:var(--accent);color:var(--ink)}
-.btn.light{background:var(--card);color:var(--ink);border:1px solid var(--line)}
-.btn:disabled{background:#CFC6BC;cursor:not-allowed;color:#fff}
+.card{border:1px solid #e2e8f0;border-radius:16px;padding:13px;background:#fff;min-height:150px;display:flex;flex-direction:column}
+.card.dash{border:2px dashed #c4b5fd;background:linear-gradient(135deg,#fff,#f5f3ff)}
+.card h3{font-size:13.5px;margin-bottom:4px}
+.card p{font-size:11.5px;color:#64748b;line-height:1.45;margin-bottom:8px;flex:1}
+.btn{width:100%;border:none;border-radius:12px;padding:11px 8px;font-size:12.5px;font-weight:700;cursor:pointer;color:#fff;background:#0f172a;margin-top:6px}
+.btn.alt{background:#334155}
+.btn.purple{background:linear-gradient(90deg,#7c3aed,#db2777)}
+.btn.light{background:#f1f5f9;color:#334155}
+.btn:disabled{background:#cbd5e1;cursor:not-allowed}
 .q{margin-bottom:12px}
 .q p{font-size:12.5px;font-weight:700;margin-bottom:5px;line-height:1.4}
 .opts{display:flex;gap:4px}
-.opts label{flex:1;text-align:center;border:1px solid var(--line);border-radius:9px;padding:7px 0;font-size:12px;cursor:pointer;background:var(--card)}
-.opts label.skip{flex:1.6;color:var(--muted)}
-.opts label:has(input:checked){background:var(--accent);color:var(--ink);border-color:var(--accent)}
+.opts label{flex:1;text-align:center;border:1px solid #cbd5e1;border-radius:9px;padding:7px 0;font-size:12px;cursor:pointer}
+.opts label.skip{flex:1.6;color:#64748b}
+.opts label:has(input:checked){background:#4f46e5;color:#fff;border-color:#4f46e5}
 .opts input{display:none}
-.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:5px 0 10px}
-.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#EBB7B7,#C97A7A);transition:width 1s}
-.chip{display:inline-block;background:var(--accent-soft);color:var(--accent-ink);font-size:11px;font-weight:700;padding:4px 9px;border-radius:99px;margin:4px 4px 0 0}
-.score{display:inline-block;background:var(--btn);color:var(--btn-ink);font-size:24px;font-weight:800;padding:9px 16px;border-radius:14px}
+.bar{height:8px;background:#e2e8f0;border-radius:99px;overflow:hidden;margin:5px 0 10px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f87171,#dc2626);transition:width 1s}
+.chip{display:inline-block;background:#ede9fe;color:#4338ca;font-size:11px;font-weight:700;padding:4px 9px;border-radius:99px;margin:4px 4px 0 0}
+.score{display:inline-block;background:linear-gradient(135deg,#7c3aed,#4f46e5);color:#fff;font-size:24px;font-weight:800;padding:9px 16px;border-radius:14px}
 .strip{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin:8px 0}
-.strip div{font-size:9.5px;text-align:center;border:1px solid var(--line);border-radius:8px;padding:6px 1px;color:var(--muted);font-weight:700;background:var(--card)}
-.strip div.on{background:var(--accent);color:var(--ink);border-color:var(--accent)}
-.box{border:1px solid var(--line);border-radius:14px;padding:12px 13px;margin-bottom:10px;background:var(--card)}
-.prod{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:11px;margin-top:8px;background:var(--card)}
-.prod.main{border:2px solid var(--accent)}
-.prod .s{font-size:10px;font-weight:800;color:var(--accent-ink);text-transform:uppercase}
+.strip div{font-size:9.5px;text-align:center;border:1px solid #e2e8f0;border-radius:8px;padding:6px 1px;color:#64748b;font-weight:700}
+.strip div.on{background:#4f46e5;color:#fff;border-color:#4f46e5}
+.box{border:1px solid #e2e8f0;border-radius:14px;padding:12px 13px;margin-bottom:10px}
+.prod{display:flex;gap:10px;align-items:center;border:1px solid #e2e8f0;border-radius:14px;padding:11px;margin-top:8px}
+.prod.main{border:2px solid #4f46e5}
+.prod .s{font-size:10px;font-weight:800;color:#db2777;text-transform:uppercase}
 .prod .n{font-size:13px;font-weight:700;margin:2px 0}
-.prod .ing{font-size:10.5px;color:var(--muted);line-height:1.4}
-.prod .p{font-size:13px;font-weight:800}
-.prod input{width:18px;height:18px;accent-color:var(--accent-ink);flex-shrink:0}
-.prod .act{margin-left:auto;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:6px 9px;font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap;color:var(--ink)}
-.prod .act.on{background:var(--accent);border-color:var(--accent)}
+.prod .ing{font-size:10.5px;color:#64748b;line-height:1.4}
+.prod .p{font-size:13px;font-weight:800;color:#4f46e5}
+.prod input{width:18px;height:18px;accent-color:#4f46e5;flex-shrink:0}
+.prod .act{margin-left:auto;border:1px solid #cbd5e1;background:#fff;border-radius:8px;padding:6px 9px;font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap}
+.prod .act.on{background:#4f46e5;color:#fff;border-color:#4f46e5}
 .tabs{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px}
-.tab{border:1px solid var(--line);border-radius:99px;padding:5px 10px;font-size:11px;font-weight:700;background:var(--card);cursor:pointer;color:var(--ink)}
-.tab.on{background:var(--btn);color:var(--btn-ink);border-color:var(--btn)}
-input[type=text],input[type=email],input[type=tel]{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;font-size:13px;margin-bottom:9px;background:var(--card)}
-.note{font-size:10.5px;color:var(--muted);line-height:1.5;margin-top:8px}
-.ref{background:var(--accent-soft);border-radius:12px;padding:10px 12px;font-size:11.5px;line-height:1.5;color:var(--accent-ink);margin:10px 0}
-.empty{font-size:12px;color:var(--muted);text-align:center;padding:22px 8px;line-height:1.5}
-.overlay{position:absolute;inset:0;background:rgba(42,38,36,.55);display:none;align-items:center;justify-content:center;z-index:50}
+.tab{border:1px solid #cbd5e1;border-radius:99px;padding:5px 10px;font-size:11px;font-weight:700;background:#fff;cursor:pointer}
+.tab.on{background:#4f46e5;color:#fff;border-color:#4f46e5}
+input[type=text],input[type=email],input[type=tel]{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:10px;font-size:13px;margin-bottom:9px}
+.note{font-size:10.5px;color:#94a3b8;line-height:1.5;margin-top:8px}
+.ref{background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:10px 12px;font-size:11.5px;line-height:1.5;color:#334155;margin:10px 0}
+.info{background:#eff6ff;border:1px solid #bfdbfe;color:#1e40af;border-radius:10px;padding:9px 11px;font-size:11.5px;line-height:1.45;margin-bottom:10px}
+.empty{font-size:12px;color:#64748b;text-align:center;padding:22px 8px;line-height:1.5}
+.overlay{position:absolute;inset:0;background:rgba(15,23,42,.6);display:none;align-items:center;justify-content:center;z-index:50}
 .overlay.open{display:flex}
-.modal{background:var(--card);border-radius:16px;padding:22px;width:78%;text-align:center;font-weight:700;font-size:14px;line-height:1.5}
-.spin{width:38px;height:38px;border:4px solid var(--line);border-top-color:var(--accent-ink);border-radius:50%;margin:0 auto 12px;animation:sp 1s linear infinite}
+.modal{background:#fff;border-radius:16px;padding:22px;width:78%;text-align:center;font-weight:700;font-size:14px;line-height:1.5}
+.spin{width:38px;height:38px;border:4px solid #e2e8f0;border-top-color:#7c3aed;border-radius:50%;margin:0 auto 12px;animation:sp 1s linear infinite}
 @keyframes sp{to{transform:rotate(360deg)}}
-footer{padding:12px 14px;text-align:center;font-size:10px;color:var(--muted);border-top:1px solid var(--line);line-height:1.7;margin-top:16px}
-footer span{color:var(--ink);margin:0 4px;cursor:pointer;text-decoration:underline}
+footer{padding:12px 14px;text-align:center;font-size:10px;color:#94a3b8;border-top:1px solid #f1f5f9;line-height:1.7;margin-top:16px}
+footer span{color:#64748b;margin:0 4px;cursor:pointer;text-decoration:underline}
 </style>
 <script src="https://www.paypal.com/sdk/js?client-id=[PAYPAL_CLIENT_ID]&currency=USD&intent=capture" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
@@ -116,46 +109,33 @@ footer span{color:var(--ink);margin:0 4px;cursor:pointer;text-decoration:underli
         </div>
       </div>
 
-      <div class="sec">Start here</div>
-      <div class="flow">
-        <div class="card mini">
-          <span class="num">1</span>
-          <h3>Selfie</h3>
-          <p>Take a photo</p>
-          <button class="btn accent" onclick="$('camIn').click()">Camera</button>
-        </div>
-        <div class="arr">→</div>
-        <div class="card mini">
-          <span class="num">2</span>
-          <h3>Upload</h3>
-          <p>Pick from gallery</p>
-          <button class="btn accent" onclick="$('galIn').click()">Gallery</button>
-        </div>
-        <div class="arr">→</div>
-        <div class="card mini" id="cardSurvey">
-          <span class="num">3</span>
-          <h3>Quiz</h3>
-          <p>12 quick questions</p>
-          <button class="btn accent" onclick="openSurvey()">Start</button>
-        </div>
-      </div>
-
       <div class="grid2">
-        <div class="card wide">
-          <h3>Shop by category</h3>
-          <p>Cleanser, toner, ampoule, lotion, cream, sunscreen.</p>
-          <button class="btn light" onclick="show('shop')">Browse</button>
+        <div class="card dash">
+          <h3>Self camera</h3>
+          <p>Take a selfie in even light, facing the camera.</p>
+          <button class="btn alt" onclick="$('camIn').click()">📷 Open camera</button>
         </div>
-        <div class="card wide">
-          <h3>My Routine</h3>
-          <p>Reorder a plan you saved on this device.</p>
-          <button class="btn light" onclick="show('routine')">Reorder</button>
+        <div class="card dash">
+          <h3>Upload photo</h3>
+          <p>Choose a clear, front-facing photo from your gallery.</p>
+          <button class="btn purple" onclick="$('galIn').click()">🖼️ Choose photo</button>
+        </div>
+        <div class="card">
+          <h3>Quiz</h3>
+          <p>12 quick questions. Skip any you are unsure about.</p>
+          <button class="btn purple" onclick="openSurvey()">Start quiz</button>
+        </div>
+        <div class="card">
+          <h3>Shop &amp; Reorder</h3>
+          <p>Browse by category, or reorder a plan you saved.</p>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+            <button class="btn light" style="margin-top:0" onclick="show('shop')">Shop</button>
+            <button class="btn light" style="margin-top:0" onclick="show('routine')">Reorder</button>
+          </div>
         </div>
       </div>
 
       <footer>
-        Photos are not stored after analysis.<br>
-        Cosmetic recommendations only, not a medical diagnosis.<br>
         <span onclick="alert('Terms of Service: to be published before launch.')">Terms</span>|
         <span onclick="alert('Privacy Policy: to be published before launch.')">Privacy</span>|
         <span onclick="alert('Refund Policy: to be published before launch.')">Refunds</span>|
@@ -167,7 +147,7 @@ footer span{color:var(--ink);margin:0 4px;cursor:pointer;text-decoration:underli
       <input type="file" id="galIn" accept="image/*" style="display:none" onchange="onPhoto(event)">
     </section>
 
-    <!-- SURVEY -->
+    <!-- QUIZ -->
     <section class="view" id="view-survey">
       <div class="sec">Skin quiz</div>
       <div id="surveyList"></div>
@@ -177,6 +157,7 @@ footer span{color:var(--ink);margin:0 4px;cursor:pointer;text-decoration:underli
     <!-- RESULT -->
     <section class="view" id="view-result">
       <div class="sec" id="srcLabel"></div>
+      <div class="info" id="srcInfo"></div>
       <div class="box" style="text-align:center">
         <div id="scoreBox"></div>
         <div id="skinTypeBox" class="note"></div>
@@ -238,14 +219,14 @@ footer span{color:var(--ink);margin:0 4px;cursor:pointer;text-decoration:underli
       <div style="text-align:center;padding-top:40px">
         <div style="font-size:44px">✅</div>
         <h2 style="font-size:20px;margin:12px 0 8px">Your order has been received</h2>
-        <p style="font-size:13px;color:var(--muted);line-height:1.6">Shipping details will be sent to your email.</p>
+        <p style="font-size:13px;color:#64748b;line-height:1.6">Shipping details will be sent to your email.</p>
         <button class="btn" style="margin-top:14px" onclick="show('home')">Back to start</button>
       </div>
     </section>
   </div>
 
   <div class="overlay" id="loading">
-    <div class="modal"><div class="spin"></div>Analyzing your photo...<br><span style="font-size:12px;color:var(--muted);font-weight:500">Please wait a moment</span></div>
+    <div class="modal"><div class="spin"></div>Analyzing your photo...<br><span style="font-size:12px;color:#64748b;font-weight:500">Please wait a moment</span></div>
   </div>
 </div>
 
@@ -371,10 +352,12 @@ async function onPhoto(e) {
     console.warn(err);
     showLoading(false);
     alert("The photo could not be analyzed. The lighting or angle may not be suitable.\nPlease take the quiz instead.");
-    const card = $("cardSurvey");
-    card.scrollIntoView({ behavior: "smooth", block: "center" });
-    card.style.boxShadow = "0 0 0 4px var(--accent)";
-    setTimeout(() => card.style.boxShadow = "", 4000);
+    const card = $("cardSurvey") || document.querySelector(".grid2 .card:nth-child(3)");
+    if (card) {
+      card.scrollIntoView({ behavior: "smooth", block: "center" });
+      card.style.boxShadow = "0 0 0 4px #fbcfe8";
+      setTimeout(() => card.style.boxShadow = "", 4000);
+    }
   }
 }
 
@@ -414,14 +397,14 @@ function submitSurvey() {
   });
   const concerns = Object.entries(sums).map(([k, o]) => ({ key: k, c: (o.t / o.n) * 20 }));
   if (answered === 0 || concerns.length === 0) { alert("Please answer at least one question."); return; }
-  renderResult({ source: "survey", score: null, skinType: null, concerns });
+  renderResult({ source: "quiz", score: null, skinType: null, concerns });
 }
 
 /* Plan selection: Main (1st concern) + Option (2nd concern, different step) */
 function pickPlan(sorted) {
   const c1 = sorted[0] ? CONCERN_PICKS[sorted[0].key] : [];
   const c2 = sorted[1] ? CONCERN_PICKS[sorted[1].key] : [];
-  const main = (c1[0] || DEFAULT_OPTION);
+  const main = c1[0] || DEFAULT_OPTION;
   const mainStep = stepOf(PRODUCTS[main].cat).n;
   const pool = [...c2, ...c1, DEFAULT_OPTION];
   const opt = pool.find(k => stepOf(PRODUCTS[k].cat).n !== mainStep) || null;
@@ -439,10 +422,15 @@ function renderResult({ source, score, skinType, concerns }) {
   advice += " Cosmetic recommendation, not a medical diagnosis.";
   st = { source, score, skinType, sorted, main, opt, advice };
 
-  $("srcLabel").textContent = source === "photo" ? "Photo analysis result" : "Quiz-based result";
-  $("scoreBox").innerHTML = source === "photo"
-    ? `<span class="score">${score}</span><div style="font-size:11px;color:var(--muted);margin-top:4px">Skin Score / 100</div>`
-    : `<div style="font-size:16px;font-weight:800">Quiz recommendation</div>`;
+  const isPhoto = source === "photo";
+  $("srcLabel").textContent = isPhoto ? "Photo scan result" : "Quiz result";
+  $("srcInfo").textContent = isPhoto
+    ? "This plan is based on your photo."
+    : "This plan is based on your quiz answers.";
+
+  $("scoreBox").innerHTML = isPhoto
+    ? `<span class="score">${score}</span><div style="font-size:11px;color:#64748b;margin-top:4px">Skin Score / 100</div>`
+    : `<div style="font-size:16px;font-weight:800;color:#4338ca">Quiz recommendation</div>`;
   $("skinTypeBox").textContent = skinType ? `Skin type: ${skinType}` : "";
 
   $("metricsBox").innerHTML = `<h4 style="font-size:13px;margin-bottom:2px">Concern levels (higher = more attention)</h4>
@@ -499,7 +487,7 @@ function updateBuyLabel() {
 function saveHistory() {
   try {
     const h = JSON.parse(localStorage.getItem("skintic_history") || "[]");
-    h.unshift({ date: new Date().toLocaleDateString("en-US"), main: st.main, opt: st.opt });
+    h.unshift({ date: new Date().toLocaleDateString("en-US"), source: st.source, main: st.main, opt: st.opt });
     localStorage.setItem("skintic_history", JSON.stringify(h.slice(0, 10)));
   } catch (e) {}
 }
@@ -538,7 +526,7 @@ function renderRoutine() {
   $("routineList").innerHTML = h.length === 0
     ? `<div class="empty">No saved plan on this device yet.<br>Take a photo or take the quiz first.</div>`
     : h.map(item => `<div class="box">
-        <div style="font-size:10.5px;font-weight:800;color:var(--accent-ink)">${item.date}</div>
+        <div style="font-size:10.5px;font-weight:800;color:#4f46e5">${item.date} · ${item.source === "photo" ? "Photo scan" : "Quiz"}</div>
         ${item.main && PRODUCTS[item.main] ? productRow(item.main) : ""}
         ${item.opt && PRODUCTS[item.opt] ? productRow(item.opt) : ""}
       </div>`).join("");
